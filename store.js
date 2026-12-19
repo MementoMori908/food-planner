@@ -29,9 +29,11 @@ export const lastStorageError = () => storageError;
 
 // Aktuelle und nächste Woche (Zeitzone Europe/Berlin) sicherstellen
 export function ensureWeeks(now = new Date()) {
-  const wid = C.weekStartOf(C.todayBerlin(now));
+  const today = C.todayBerlin(now);
+  const wid = C.weekStartOf(today);
   const a = C.ensureWeek(doc, wid);
-  const b = C.ensureWeek(doc, C.addDays(wid, 7));
+  // Nächste Woche erst ab Freitag planen – dann sind die neuen Rezepte vom Donnerstags-Push schon dabei
+  const b = C.weekdayIdx(today) >= 4 ? C.ensureWeek(doc, C.addDays(wid, 7)) : false;
   return a || b;
 }
 

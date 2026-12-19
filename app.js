@@ -4,7 +4,7 @@ import * as store from './store.js';
 import * as sync from './sync.js';
 import { CATEGORIES, CUISINES, SNACK_CATS } from './data.js';
 
-export const APP_VERSION = '2.1.0';
+export const APP_VERSION = '2.1.1';
 
 // ---------------------------------------------------------------- Hilfsfunktionen
 const $ = (sel, el = document) => el.querySelector(sel);
