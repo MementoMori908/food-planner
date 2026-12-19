@@ -4,7 +4,7 @@ import * as store from './store.js';
 import * as sync from './sync.js';
 import { CATEGORIES, CUISINES, SNACK_CATS } from './data.js';
 
-export const APP_VERSION = '2.1.1';
+export const APP_VERSION = '2.2.0';
 
 // ---------------------------------------------------------------- Hilfsfunktionen
 const $ = (sel, el = document) => el.querySelector(sel);
@@ -625,7 +625,7 @@ function editSheet({ id }) {
 const SHEETS = { recipe: recipeSheet, swap: swapSheet, addToDay: addToDaySheet, planSnack: planSnackSheet, share: shareSheet, confirm: confirmSheet, shared: sharedSheet, edit: editSheet };
 
 // ---------------------------------------------------------------- Kochmodus (ein Schritt pro Bildschirm, Timer, Display bleibt an)
-let wakeLock = null; let timerTick = null; let audioCtx = null;
+let wakeLock = null; let audioCtx = null;
 async function keepAwake() {
   try { wakeLock = await navigator.wakeLock?.request('screen'); } catch { wakeLock = null; }
 }
@@ -640,29 +640,36 @@ function stepMinutes(text) {
   const m = text.match(/(\d+)(?:\s*[–-]\s*(\d+))?\s*Min/);
   return m ? Number(m[2] || m[1]) : 0;
 }
+function fmtClock(sec) { return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`; }
+function timerLeft(t) { return t ? Math.max(0, Math.round((t.running ? t.end - Date.now() : t.left) / 1000)) : null; }
 function renderCook() {
   let root = $('#cook-root');
   if (!ui.cook) { root?.remove(); return; }
+  const keepScroll = root?.querySelector('.cook-body')?.scrollTop ?? 0;
   if (!root) { root = document.createElement('div'); root.id = 'cook-root'; document.body.appendChild(root); }
-  const st = ui.cook; const r = C.getRecipe(doc(), st.id);
-  const text = r.steps[st.step]; const scale = st.portions / r.servings;
-  const mins = stepMinutes(text);
-  const t = st.timer?.step === st.step ? st.timer : null;
-  const left = t ? Math.max(0, Math.round(((t.running ? t.end - Date.now() : t.left)) / 1000)) : mins * 60;
-  const mmss = `${String(Math.floor(left / 60)).padStart(2, '0')}:${String(left % 60).padStart(2, '0')}`;
-  const last = st.step === r.steps.length - 1;
+  const st = ui.cook; const d = doc(); const r = C.getRecipe(d, st.id);
+  const scale = st.portions / r.servings;
+  const current = r.steps.findIndex((_, i) => !st.done[i]);
+  const doneCount = Object.values(st.done).filter(Boolean).length;
+  const steps = r.steps.map((text, i) => {
+    const mins = stepMinutes(text); const t = st.timers[i]; const left = timerLeft(t);
+    const timer = mins ? `<div class="timer ${t?.running ? 'running' : ''} ${t && left === 0 ? 'ringing' : ''}">${ICON.timer}<b id="cook-time-${i}">${fmtClock(left ?? mins * 60)}</b>
+      ${t && left === 0 ? `<button class="btn tiny" data-action="timer-reset" data-i="${i}">Fertig</button>` : `<button class="icon-btn coral" data-action="timer-toggle" data-i="${i}" aria-label="${t?.running ? 'Timer pausieren' : 'Timer starten'}">${t?.running ? ICON.pause : ICON.play}</button>`}</div>` : '';
+    return `<li class="cstep ${st.done[i] ? 'done' : ''} ${i === current ? 'current' : ''}" id="cstep-${i}">
+      <button class="cstep-no" data-action="cook-done" data-i="${i}" aria-label="Schritt ${i + 1} erledigt">${st.done[i] ? ICON.check : i + 1}</button>
+      <div class="cstep-body"><p>${esc(text)}</p><div class="cook-ings">${stepIngredients(r, text, scale)}</div>${timer}</div></li>`;
+  }).join('');
   root.innerHTML = `<div class="cook" role="dialog" aria-label="Kochmodus">
-    <div class="cook-top"><b>${r.emoji} ${esc(r.name)}</b><button class="icon-btn small" data-action="cook-close" aria-label="Kochmodus beenden">${ICON.close}</button></div>
-    <div class="cook-dots">${r.steps.map((_, i) => `<i class="${i <= st.step ? 'on' : ''}"></i>`).join('')}</div>
-    <div class="cook-body"><div class="cook-step-no">Schritt ${st.step + 1} von ${r.steps.length}</div>
-      <p class="cook-text">${esc(text)}</p>
-      <div class="cook-ings">${stepIngredients(r, text, scale)}</div>
-      ${mins ? `<div class="timer ${t?.running ? 'running' : ''} ${t && left === 0 ? 'ringing' : ''}">${ICON.timer}<b id="cook-time">${mmss}</b>
-        ${t && left === 0 ? `<button class="btn tiny" data-action="timer-reset">Fertig</button>` : `<button class="icon-btn coral" data-action="timer-toggle" aria-label="${t?.running ? 'Pause' : 'Timer starten'}">${t?.running ? ICON.pause : ICON.play}</button>`}</div>` : ''}
-    </div>
-    <div class="cook-nav"><button class="btn big" data-action="cook-step" data-d="-1" ${st.step === 0 ? 'disabled' : ''}>${ICON.left}</button>
-      <button class="btn primary big" data-action="${last ? 'cook-close' : 'cook-step'}" data-d="1">${last ? 'Guten Appetit!' : 'Weiter'}</button></div>
-    <p class="cook-wake">${wakeLock ? 'Display bleibt an, solange der Kochmodus offen ist.' : 'Wischen oder tippen zum Blättern.'}</p></div>`;
+    <div class="cook-top"><span class="cook-emoji">${r.emoji}</span><div class="cook-title"><b>${esc(r.name)}</b><small>${num(st.portions)} ${st.portions === 1 ? 'Portion' : 'Portionen'} · ${doneCount} von ${r.steps.length} Schritten erledigt</small></div>
+      <button class="icon-btn small" data-action="cook-close" aria-label="Kochmodus beenden">${ICON.close}</button></div>
+    <div class="cook-progress"><span style="width:${Math.round((doneCount / r.steps.length) * 100)}%"></span></div>
+    <div class="cook-body">
+      <details class="cook-zutaten"><summary>Alle Zutaten (${r.ing.length})</summary><ul class="ing">${r.ing.map(([iid, amt]) => { const ing = C.ingredient(d, iid); return `<li><span>${esc(ing.name)}</span><b>${C.fmtQty(amt * scale, ing.unit)}</b></li>`; }).join('')}</ul></details>
+      <ol class="csteps">${steps}</ol>
+      ${current === -1 ? '<div class="cook-end">Guten Appetit! 🎉</div>' : ''}
+      <p class="cook-wake">${wakeLock ? 'Display bleibt an, solange der Kochmodus offen ist. ' : ''}Tippe auf die Nummer, wenn ein Schritt erledigt ist.</p>
+    </div></div>`;
+  root.querySelector('.cook-body').scrollTop = keepScroll;
 }
 function beep() {
   try {
@@ -676,12 +683,15 @@ function beep() {
   } catch { /* kein Ton möglich */ }
 }
 function tickTimer() {
-  const t = ui.cook?.timer;
-  if (!t || !t.running) return;
-  const left = Math.max(0, Math.round((t.end - Date.now()) / 1000));
-  const el = $('#cook-time');
-  if (el) el.textContent = `${String(Math.floor(left / 60)).padStart(2, '0')}:${String(left % 60).padStart(2, '0')}`;
-  if (left === 0) { t.running = false; t.left = 0; beep(); navigator.vibrate?.([300, 150, 300]); renderCook(); }
+  if (!ui.cook) return;
+  let rerender = false;
+  for (const [i, t] of Object.entries(ui.cook.timers)) {
+    if (!t.running) continue;
+    const left = timerLeft(t);
+    const el = $(`#cook-time-${i}`); if (el) el.textContent = fmtClock(left);
+    if (left === 0) { t.running = false; t.left = 0; rerender = true; beep(); navigator.vibrate?.([300, 150, 300]); }
+  }
+  if (rerender) renderCook();
 }
 
 // ---------------------------------------------------------------- Rendern
@@ -788,25 +798,25 @@ const ACTIONS = {
   'show-new': () => { lsSet('ufp:seen-new', newRecipes().map((r) => r.id).join(',')); ui.recipeFilter = 'neu'; ui.recipeTab = 'rezepte'; go('recipes'); },
 
   cook: (ds) => {
-    ui.cook = { id: ds.id, step: 0, portions: Number(ds.p) || C.getRecipe(doc(), ds.id).servings, timer: null };
+    ui.cook = { id: ds.id, portions: Number(ds.p) || C.getRecipe(doc(), ds.id).servings, done: {}, timers: {} };
     $('#toast').classList.remove('show');
     keepAwake().then(renderCook); renderCook();
   },
-  'cook-step': (ds) => {
-    const r = C.getRecipe(doc(), ui.cook.id);
-    ui.cook.step = Math.min(r.steps.length - 1, Math.max(0, ui.cook.step + Number(ds.d)));
-    renderCook();
+  'cook-done': (ds) => {
+    const i = Number(ds.i); ui.cook.done[i] = !ui.cook.done[i]; renderCook();
+    const next = $('#cook-root .cstep.current');
+    if (ui.cook.done[i] && next) next.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'center' });
   },
   'cook-close': () => { ui.cook = null; wakeLock?.release?.().catch(() => {}); wakeLock = null; renderCook(); },
-  'timer-toggle': () => {
-    const st = ui.cook; const r = C.getRecipe(doc(), st.id);
+  'timer-toggle': (ds) => {
+    const i = Number(ds.i); const r = C.getRecipe(doc(), ui.cook.id); const t = ui.cook.timers[i];
     try { audioCtx ||= new (window.AudioContext || window.webkitAudioContext)(); audioCtx.resume?.(); } catch { /* egal */ }
-    if (st.timer?.step === st.step && st.timer.running) { st.timer.left = st.timer.end - Date.now(); st.timer.running = false; }
-    else if (st.timer?.step === st.step && st.timer.left > 0) { st.timer.end = Date.now() + st.timer.left; st.timer.running = true; }
-    else st.timer = { step: st.step, end: Date.now() + stepMinutes(r.steps[st.step]) * 60000, running: true, left: 0 };
+    if (t?.running) { t.left = t.end - Date.now(); t.running = false; }
+    else if (t && t.left > 0) { t.end = Date.now() + t.left; t.running = true; }
+    else ui.cook.timers[i] = { end: Date.now() + stepMinutes(r.steps[i]) * 60000, running: true, left: 0 };
     renderCook();
   },
-  'timer-reset': () => { ui.cook.timer = null; renderCook(); },
+  'timer-reset': (ds) => { delete ui.cook.timers[Number(ds.i)]; renderCook(); },
 
   swap: (ds) => openSheet('swap', { key: ds.key, wid: ds.wid, idx: 0 }),
   'next-cand': () => { ui.sheet.idx += 1; ui.sheet.anim = true; const st = ui.sheet; $('#sheet-root .sheet-body').innerHTML = SHEETS.swap(st); st.anim = false; },
@@ -1000,15 +1010,6 @@ document.addEventListener('change', (e) => {
 });
 document.addEventListener('toggle', (e) => { if (e.target.dataset?.fold === 'have') ui.showHave = e.target.open; }, true);
 document.addEventListener('focusout', () => setTimeout(() => { if (ui.pendingRender && !isEditing()) render(); }, 0));
-// Kochmodus: wischen zum Blättern
-let touchX = null;
-document.addEventListener('touchstart', (e) => { if (ui.cook && e.target.closest('.cook-body')) touchX = e.touches[0].clientX; }, { passive: true });
-document.addEventListener('touchend', (e) => {
-  if (touchX == null || !ui.cook) return;
-  const dx = e.changedTouches[0].clientX - touchX; touchX = null;
-  if (Math.abs(dx) > 60) ACTIONS['cook-step']({ d: dx < 0 ? 1 : -1 });
-}, { passive: true });
-
 document.querySelectorAll('#tabbar [data-route]').forEach((b) => b.addEventListener('click', () => {
   if (b.dataset.route === 'week') { ui.weekOffset = 0; ui.dayIdx = null; }
   if (b.dataset.route === 'shop') { ui.shopWeek = null; ui.shopTrip = null; }

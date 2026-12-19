@@ -1,10 +1,10 @@
 // Unser Food Planner – Service Worker
 // Strategie: zuerst Netzwerk (damit Updates sofort ankommen), bei Offline der Zwischenspeicher.
 // Bei jeder Veröffentlichung VERSION erhöhen.
-const VERSION = 'ufp-v2.1.1';
+const VERSION = 'ufp-v2.2.0';
 const SHELL = [
   './', './index.html', './styles.css', './app.js', './core.js', './data.js', './store.js', './sync.js', './recipes-extra.json',
-  './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png',
+  './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './logo-tile.png',
 ];
 
 self.addEventListener('install', (event) => {
