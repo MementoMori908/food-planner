@@ -73,7 +73,7 @@ export function emptyDoc(salt = Math.random().toString(36).slice(2, 10)) {
     schema: 1, seedSalt: salt,
     settings: JSON.parse(JSON.stringify(DEFAULT_SETTINGS)),
     weeks: {}, snacks: {}, checks: {}, prep: {}, pantry: {}, manual: {},
-    favorites: {}, ratings: {}, customRecipes: {}, customIngredients: {},
+    favorites: {}, ratings: {}, customRecipes: {}, customIngredients: {}, importQueue: {},
   };
 }
 

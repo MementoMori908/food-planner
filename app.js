@@ -2,9 +2,11 @@
 import * as C from './core.js';
 import * as store from './store.js';
 import * as sync from './sync.js';
+import * as IMP from './importer.js';
+import * as W from './wrapped.js';
 import { CATEGORIES, CUISINES, SNACK_CATS } from './data.js';
 
-export const APP_VERSION = '2.2.1';
+export const APP_VERSION = '2.3.0';
 
 // ---------------------------------------------------------------- Hilfsfunktionen
 const $ = (sel, el = document) => el.querySelector(sel);
@@ -43,6 +45,8 @@ const ICON = {
   timer: '<svg viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M9.5 3h5"/></svg>',
   play: '<svg viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z"/></svg>',
   pause: '<svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>',
+  link: '<svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
+  spark: '<svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg>',
 };
 
 // ---------------------------------------------------------------- Zustand der Oberfläche
@@ -210,12 +214,14 @@ function viewToday() {
   const seen = lsGet('ufp:seen-new', '');
   const newCard = fresh.length && seen !== fresh.map((r) => r.id).join(',')
     ? `<button class="card hint" data-action="show-new" style="width:100%;text-align:left"><span class="task-icon">✨</span><div><b>${fresh.length} neue Rezepte</b><small>Werden ab sofort mit eingeplant</small></div><span class="chev">${ICON.right}</span></button>` : '';
+  const wrapCard = date.slice(5, 7) === '12' && date >= `${date.slice(0, 4)}-12-10` && !lsGet(`ufp:wrap-seen-${date.slice(0, 4)}`)
+    ? `<button class="card hint wrap-hint" data-action="wrapped" data-period="jahr" style="width:100%;text-align:left"><span class="task-icon">✨</span><div><b>Euer Jahr ${date.slice(0, 4)} ist da</b><small>Der Mahlzeit!-Rückblick: eure Lieblingsgerichte, Küchen und Zahlen</small></div><span class="chev">${ICON.right}</span></button>` : '';
   const installHint = !isStandalone() && isIOS() && !lsGet('ufp:hint-install')
     ? `<div class="card hint"><div><b>Als App installieren</b><small>In Safari auf Teilen tippen und „Zum Home-Bildschirm“ wählen.</small></div><button class="icon-btn small" data-action="dismiss-install" aria-label="Hinweis schließen">${ICON.close}</button></div>` : '';
   const storageWarn = store.lastStorageError() ? '<div class="card hint"><div><b>Speichern nicht möglich</b><small>Der Gerätespeicher ist voll oder im privaten Modus.</small></div></div>' : '';
   const snacks = C.weekSnacks(d, wid).filter((s) => s.date === date);
   return `${header(esc(C.fmtDayLong(date)), 'Heute', syncPill() + gearBtn())}
-  <div class="reveal">${storageWarn}${installHint}${newCard}${hero}
+  <div class="reveal">${storageWarn}${installHint}${wrapCard}${newCard}${hero}
   <div class="stats">
     <div class="stat"><b>${kitchen}</b><span>Min. Küche</span></div>
     <div class="stat ${openTasks ? 'hot' : ''}"><b>${openTasks}</b><span>vorbereiten</span></div>
@@ -383,7 +389,7 @@ function recipeTile(r, extra = '') {
 }
 function viewRecipes() {
   const tabSeg = seg([{ v: 'rezepte', attrs: 'data-action="recipe-tab" data-tab="rezepte"', html: 'Rezepte' }, { v: 'snacks', attrs: 'data-action="recipe-tab" data-tab="snacks"', html: 'Snacks' }], ui.recipeTab);
-  const head = header(ui.recipeTab === 'snacks' ? 'Snacks' : 'Rezepte', `${C.allRecipes(doc()).size} in der Bibliothek`, `<button class="icon-btn coral" data-action="edit-recipe" aria-label="Eigenes Rezept">${ICON.plus}</button>${gearBtn()}`);
+  const head = header(ui.recipeTab === 'snacks' ? 'Snacks' : 'Rezepte', `${C.allRecipes(doc()).size} in der Bibliothek`, `<button class="icon-btn coral" data-action="add-recipe" aria-label="Rezept hinzufügen">${ICON.plus}</button>${gearBtn()}`);
   if (ui.recipeTab === 'snacks') {
     const d = doc();
     const cats = [['alle', 'Alle'], ...SNACK_CATS.map((c) => [c.id, c.name])];
@@ -459,6 +465,10 @@ function viewSettings() {
     <div class="set-block"><b>Einkauf 2</b><small>Frisches für den Rest der Woche</small><div style="margin-top:10px">${setSeg('trip2Day', s.trip2Day, [[1, 'Di'], [2, 'Mi'], [3, 'Do']])}</div></div>
     ${s.trip1Offset === -1 ? '<p class="muted-text">Sonntags haben die meisten Supermärkte geschlossen – dann eignet sich Samstag.</p>' : ''}</section>
   <h2 class="section" id="sync">Gemeinsamer Haushalt</h2><section class="card settings">${syncSection()}</section>
+  <h2 class="section">Rückblick</h2><section class="card settings">
+    <div class="set-block"><b>Euer Mahlzeit!-Rückblick</b><small>Im Stil eines Jahresrückblicks: Lieblingsgerichte, Küchen, Stunden am Herd.</small>
+    <div class="btn-row"><button class="btn primary" data-action="wrapped" data-period="jahr">${ICON.spark} Dieses Jahr</button><button class="btn" data-action="wrapped" data-period="monat">Letzte 30 Tage</button></div>
+    <button class="btn ghost tiny" data-action="wrapped" data-period="alles" data-demo="1" style="align-self:flex-start">Mit Beispieldaten ausprobieren</button></div></section>
   <h2 class="section">Historie</h2><section class="card list">
     ${history.length ? history.map((w) => `<button class="task" data-action="open-week" data-wid="${w}"><span class="task-icon">🗓</span><span class="task-text"><b>KW ${isoWeek(w)}</b><small>${C.fmtDate(w, { day: 'numeric', month: 'short' })} – ${C.fmtDate(C.addDays(w, 6), { day: 'numeric', month: 'short', year: 'numeric' })}</small></span><span class="chev">${ICON.right}</span></button>`).join('') : '<p class="empty">Frühere Wochen erscheinen hier automatisch.</p>'}</section>
   <h2 class="section">Daten</h2><section class="card settings">
@@ -496,6 +506,7 @@ function recipeSheet({ id, key, wid, portions, back }) {
   <div class="sheet-sec"><h3>Zubereitung</h3><ol class="steps">${r.steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol></div>
   ${r.prep || r.ahead ? `<div class="sheet-sec note"><h3>Vorbereitung</h3><p>${esc([r.ahead, r.prep].filter(Boolean).join(' · '))}</p></div>` : ''}
   <div class="sheet-sec note"><h3>Lunchbox</h3><p>${r.lunchbox?.ok ? esc(r.lunchbox.note || 'Geeignet.') : 'Nicht als Lunchbox geeignet.'}</p></div>
+  ${/^https:\/\//.test(r.source || '') ? `<p class="muted-text center" style="margin-top:14px">${ICON.link} Quelle: <a href="${esc(r.source)}" target="_blank" rel="noopener" style="color:var(--coral-text)">${esc(new URL(r.source).hostname.replace(/^www\./, ''))}</a></p>` : ''}
   <div class="btn-grid">
     <button class="btn" data-action="share-recipe" data-id="${r.id}" data-p="${p}">${ICON.share} Teilen</button>
     ${editable ? `<button class="btn" data-action="add-to-day" data-id="${r.id}">${ICON.cal} Einplanen</button>` : ''}
@@ -518,7 +529,8 @@ function swapSheet(st) {
   return `<p class="eyebrow">${meal ? mealLabel(meal) : ''} · ${esc(C.fmtDayLong(C.keyDate(st.key)))}</p>
   <h2 class="sheet-title">Anderes Gericht</h2>
   ${meal?.recipe ? `<p class="muted-text center">Bisher: ${esc(meal.kind === 'leftover' ? `Reste: ${meal.recipe.name}` : meal.recipe.name)}</p>` : ''}
-  <article class="cand ${st.anim ? 'in' : ''}"><span class="blob">${r.emoji}</span>
+  <p class="swipe-hint">← Wischen für die nächste Idee · nach rechts zum Übernehmen →</p>
+  <article class="cand ${st.anim ? 'in' : ''}" data-swipe="1" data-id="${r.id}"><span class="stamp yes">Nehmen</span><span class="stamp no">Weiter</span><span class="blob">${r.emoji}</span>
     <h3>${esc(r.name)}${C.isNew(r, today()) ? '<span class="badge-new">Neu</span>' : ''}</h3>
     <div class="chips wrap center"><span class="chip">${r.time} Min.</span><span class="chip">${esc(cuisineName(r))}</span>${r.effort === 'aufwendig' ? '<span class="chip hot">aufwendig</span>' : ''}${r.lunchbox?.ok ? '<span class="chip">Lunchbox</span>' : ''}</div>
     <p class="muted-text">${esc(mainIng)}</p>
@@ -599,12 +611,16 @@ function ingRow(name = '', amt = '', unit = 'g') {
     <select name="ing_unit">${UNITS.map((u) => `<option ${u === unit ? 'selected' : ''}>${u}</option>`).join('')}</select>
     <button type="button" class="icon-btn small ghost" data-action="del-ing-row" aria-label="Zutat entfernen">${ICON.close}</button></div>`;
 }
-function editSheet({ id }) {
-  const d = doc(); const r = id ? C.getRecipe(d, id) : C.normalizeRecipe({ name: '', emoji: '🍽️', types: ['abend'], servings: 2, time: 20, ing: [], steps: [] });
+function editSheet({ id, draft }) {
+  const d = doc();
+  const r = id ? C.getRecipe(d, id) : C.normalizeRecipe(draft ? { ...draft, ing: [] } : { name: '', emoji: '🍽️', types: ['abend'], servings: 2, time: 20, ing: [], steps: [] });
   const types = [['fruehstueck', 'Frühstück'], ['mittag', 'Mittag'], ['abend', 'Abendessen'], ['lunchbox', 'Lunchbox'], ['snack', 'Snack']];
-  const rows = r.ing.length ? r.ing.map(([iid, a]) => { const i = C.ingredient(d, iid); return ingRow(i.name, a, i.unit); }).join('') : ingRow() + ingRow() + ingRow();
-  return `<h2 class="sheet-title">${id ? 'Rezept bearbeiten' : 'Eigenes Rezept'}</h2>
-  <form data-form="save-recipe" data-id="${id || ''}" class="form edit">
+  const rows = draft ? draft.rows.map((x) => ingRow(x.name, x.amount, x.unit)).join('') + ingRow()
+    : r.ing.length ? r.ing.map(([iid, a]) => { const i = C.ingredient(d, iid); return ingRow(i.name, a, i.unit); }).join('') : ingRow() + ingRow() + ingRow();
+  const newCount = draft ? draft.rows.filter((x) => !x.id).length : 0;
+  return `<h2 class="sheet-title">${id ? 'Rezept bearbeiten' : draft ? 'Import prüfen' : 'Eigenes Rezept'}</h2>
+  ${draft ? `<p class="info">Bitte kurz prüfen: ${draft.rows.length} Zutaten erkannt${newCount ? `, davon ${newCount} neu für den Katalog` : ''}, ${draft.steps.length} Schritte. Mahlzeit-Typ und Lunchbox-Eignung festlegen, dann speichern.</p>` : ''}
+  <form data-form="save-recipe" data-id="${id || ''}" class="form edit"><input type="hidden" name="source" value="${esc(r.source || draft?.source || '')}">
     <div class="two"><input name="emoji" value="${esc(r.emoji)}" maxlength="4" class="emoji-in" aria-label="Symbol"><input name="name" value="${esc(r.name)}" placeholder="Rezeptname" required></div>
     <div class="chips wrap">${types.map(([v, l]) => `<label class="chip check-chip"><input type="checkbox" name="types" value="${v}" ${r.types.includes(v) ? 'checked' : ''}><span>${l}</span></label>`).join('')}</div>
     <div class="grid3"><label>Portionen<input name="servings" inputmode="decimal" value="${r.servings}"></label><label>Zeit gesamt<input name="time" inputmode="numeric" value="${r.time}"></label><label>davon aktiv<input name="active" inputmode="numeric" value="${r.active}"></label></div>
@@ -622,7 +638,25 @@ function editSheet({ id }) {
     <input name="prep" value="${esc(r.prep || '')}" placeholder="Hinweis zur Vorbereitung (optional)">
     <button class="btn primary big wide">Speichern</button></form>`;
 }
-const SHEETS = { recipe: recipeSheet, swap: swapSheet, addToDay: addToDaySheet, planSnack: planSnackSheet, share: shareSheet, confirm: confirmSheet, shared: sharedSheet, edit: editSheet };
+function addRecipeSheet() {
+  return `<h2 class="sheet-title">Rezept hinzufügen</h2>
+  <div class="btn-col"><button class="btn primary big" data-action="open-import">${ICON.link} Aus dem Internet importieren</button>
+  <button class="btn big" data-action="edit-recipe">${ICON.edit} Selbst eingeben</button></div>`;
+}
+function importSheet(st) {
+  const queue = Object.entries(doc().importQueue || {}).filter(([, q]) => !q.deleted && ![...C.allRecipes(doc()).values()].some((r) => r.source === q.url));
+  const help = st.error === 'blocked' ? `<div class="info"><b>Diese Seite lässt sich nicht direkt einlesen.</b> Websites dürfen anderen Seiten das Mitlesen verbieten (CORS) – Chefkoch und die meisten großen Portale tun das.<br><br>
+    <b>Weg 1 – sofort:</b> Rezept in Safari öffnen → links in der Adressleiste auf das Seitensymbol → <i>Reader einblenden</i> → Text markieren, kopieren und hier einfügen.<br><br>
+    <b>Weg 2 – automatisch:</b> Claude holt das Rezept beim nächsten wöchentlichen Push ab.</div>
+    <button class="btn big wide" data-action="queue-import">🗓 Beim nächsten Push importieren</button>` : st.error ? `<p class="warn-text center">${esc(st.error)}</p>` : '';
+  return `<h2 class="sheet-title">Rezept importieren</h2>
+  <p class="muted-text center">Link einfügen – oder den Rezepttext direkt (Zutaten und Zubereitung).</p>
+  <textarea id="import-input" class="import-input" rows="6" placeholder="https://… oder kopierter Rezepttext">${esc(st.input || '')}</textarea>
+  <button class="btn primary big wide" data-action="import-run" ${st.busy ? 'disabled' : ''}>${st.busy ? 'Lese ein …' : 'Einlesen'}</button>
+  ${help}
+  ${queue.length ? `<h3 style="margin-top:22px;font:650 17px var(--display)">Wartet auf Claude (${queue.length})</h3><div class="card list">${queue.map(([qid, q]) => `<div class="task"><span class="task-icon">⏳</span><span class="task-text"><b>${esc(new URL(q.url).hostname.replace(/^www\./, ''))}</b><small>${esc(q.url.slice(0, 60))}</small></span><button class="icon-btn small" data-action="unqueue-import" data-id="${qid}" aria-label="Entfernen">${ICON.close}</button></div>`).join('')}</div>` : ''}`;
+}
+const SHEETS = { addRecipe: addRecipeSheet, import: importSheet, recipe: recipeSheet, swap: swapSheet, addToDay: addToDaySheet, planSnack: planSnackSheet, share: shareSheet, confirm: confirmSheet, shared: sharedSheet, edit: editSheet };
 
 // ---------------------------------------------------------------- Kochmodus (ein Schritt pro Bildschirm, Timer, Display bleibt an)
 let wakeLock = null; let audioCtx = null;
@@ -693,6 +727,123 @@ function tickTimer() {
   }
   if (rerender) renderCook();
 }
+
+// ---------------------------------------------------------------- Rückblick (Story-Slides wie bei „Wrapped“)
+const SLIDE_MS = 7000;
+function fmtKg(g) { return g >= 1000 ? `${num(g / 1000, 1)} kg` : `${Math.round(g)} g`; }
+function buildSlides(s, label, demo) {
+  const sl = [];
+  const kicker = demo ? 'Mit Beispieldaten' : esc(label);
+  sl.push({ bg: 'coral', html: `<p class="w-kicker">${kicker}</p><h1 class="w-huge">Euer<br>Rückblick</h1><p class="w-sub">Was bei euch auf den Tisch kam – in Zahlen, Lieblingen und ein bisschen Übertreibung.</p><div class="w-logo"><img src="logo-tile.png" alt=""></div>` });
+  if (!s.meals) {
+    sl.push({ bg: 'charcoal', html: '<h2 class="w-big">Noch zu wenig gegessen 😉</h2><p class="w-sub">Nach ein paar Wochen mit Mahlzeit! steht hier euer Rückblick. In den Einstellungen könnt ihr ihn mit Beispieldaten ausprobieren.</p>' });
+    return sl;
+  }
+  const share = Math.round((s.distinctRecipes / s.totalRecipes) * 100);
+  sl.push({ bg: 'teal', html: `<p class="w-kicker">Zusammen habt ihr</p><div class="w-num" data-count="${s.meals}">0</div><h2 class="w-big">Mahlzeiten gegessen</h2><p class="w-sub">Aus ${s.distinctRecipes} verschiedenen Rezepten – das sind ${share} % eurer Bibliothek.</p>` });
+  sl.push({ bg: 'charcoal', html: `<p class="w-kicker">Am Herd</p><div class="w-num coral" data-count="${Math.round(s.minutes / 60)}">0</div><h2 class="w-big">Stunden gekocht</h2><p class="w-sub">${s.elaborate} große Kochabende.${s.busiestDay ? ` Euer Küchentag ist der <b>${s.busiestDay}</b>.` : ''}</p>` });
+  if (s.topDinners.length) {
+    const [top, ...rest] = s.topDinners;
+    sl.push({ bg: 'mustard', html: `<p class="w-kicker">Euer Lieblingsgericht</p><div class="w-dish">${top.recipe.emoji}</div><h2 class="w-big">${esc(top.recipe.name)}</h2><p class="w-sub">${top.n}× gegessen.</p>
+      ${rest.length ? `<ol class="w-rank" start="2">${rest.map((x) => `<li><span>${x.recipe.emoji}</span><b>${esc(x.recipe.name)}</b><em>${x.n}×</em></li>`).join('')}</ol>` : ''}` });
+  }
+  if (s.cuisines.length) {
+    sl.push({ bg: 'lilac', html: `<p class="w-kicker">Eure Küchen</p><h2 class="w-big">${esc(s.cuisines[0].name)} vorn</h2>
+      <div class="w-bars">${s.cuisines.slice(0, 6).map((c, i) => `<div class="w-bar" style="--w:${Math.max(8, Math.round((c.n / s.cuisines[0].n) * 100))}%;--d:${i * 0.12}s"><span>${esc(c.name)}</span><b>${c.pct} %</b></div>`).join('')}</div>` });
+  }
+  sl.push({ bg: 'lime', html: `<p class="w-kicker">Reste-Retter</p><div class="w-num" data-count="${s.leftovers}">0</div><h2 class="w-big">Lunchboxen aus Resten</h2><p class="w-sub">Jede davon ist eine Portion, die nicht im Müll gelandet ist – und ein Mittagessen ohne Extra-Kochen.</p>` });
+  if (s.topIng[0]) {
+    const t = s.topIng[0];
+    sl.push({ bg: 'coral', html: `<p class="w-kicker">Zutat des Zeitraums</p><h2 class="w-huge small">${esc(t.ing.name.replace(/\s*\(.*\)/, ''))}</h2><p class="w-sub">Ganze <b>${fmtKg(t.amount)}</b> davon habt ihr verkocht.</p>
+      <p class="w-sub dim">Dahinter: ${s.topIng.slice(1).map((x) => `${esc(x.ing.name.replace(/\s*\(.*\)/, ''))} (${fmtKg(x.amount)})`).join(' und ')}</p>` });
+  }
+  if (s.bestRated) sl.push({ bg: 'teal', html: `<p class="w-kicker">Bestbewertet</p><div class="w-dish">${s.bestRated.recipe.emoji}</div><h2 class="w-big">${esc(s.bestRated.recipe.name)}</h2><p class="w-stars">${'★'.repeat(s.bestRated.rating)}${'☆'.repeat(5 - s.bestRated.rating)}</p>` });
+  sl.push({ bg: 'charcoal', glow: true, html: `<p class="w-kicker">Euer Küchen-Typ</p><p class="w-sub">Ihr seid die</p><h1 class="w-huge coral">${esc(s.persona)}</h1><p class="w-sub">${esc(s.personaLine)}</p>` });
+  sl.push({ bg: 'coral', final: true, html: `<h2 class="w-big">Danke fürs Mitkochen.</h2><p class="w-sub">${s.meals} Mahlzeiten · ${s.distinctRecipes} Rezepte · ${s.leftovers} Lunchboxen aus Resten</p>
+    <div class="btn-col"><button class="btn dark big" data-action="wrap-share">Rückblick teilen</button><button class="btn big w-ghost" data-action="wrap-again">Nochmal ansehen</button></div>` });
+  return sl;
+}
+function openWrapped(period, demo) {
+  const t = today(); const p = W.periodFor(period, t);
+  const source = demo ? W.demoDoc(doc(), t) : doc();
+  const stats = W.wrappedStats(source, demo ? W.periodFor('alles', t) : p);
+  if (!demo && period === 'jahr') lsSet(`ufp:wrap-seen-${t.slice(0, 4)}`, '1');
+  ui.wrap = { i: 0, demo, label: p.label, stats, slides: buildSlides(stats, p.label, demo) };
+  closeSheet(); renderWrap();
+}
+function closeWrapped() { ui.wrap = null; renderWrap(); render(); }
+let wrapTimer = null; let wrapStart = 0; let wrapPaused = 0;
+function renderWrap() {
+  let root = $('#wrap-root');
+  clearTimeout(wrapTimer);
+  if (!ui.wrap) { root?.remove(); return; }
+  if (!root) { root = document.createElement('div'); root.id = 'wrap-root'; document.body.appendChild(root); }
+  const w = ui.wrap; const sl = w.slides[w.i];
+  root.innerHTML = `<div class="wrapped w-${sl.bg} ${sl.glow ? 'glow' : ''}" data-wrap-tap="1">
+    <div class="w-progress">${w.slides.map((_, i) => `<i class="${i < w.i ? 'full' : i === w.i ? 'on' : ''}"><span style="animation-duration:${SLIDE_MS}ms"></span></i>`).join('')}</div>
+    <button class="w-close" data-action="wrap-close" aria-label="Rückblick schließen">${ICON.close}</button>
+    <div class="w-shape a"></div><div class="w-shape b"></div>
+    <div class="w-content">${sl.html}</div></div>`;
+  // Zahlen hochzählen
+  root.querySelectorAll('[data-count]').forEach((el) => {
+    const target = Number(el.dataset.count); const t0 = performance.now(); const dur = reduced() ? 1 : 1300;
+    const step = (now) => { const k = Math.min(1, (now - t0) / dur); el.textContent = Math.round(target * (1 - (1 - k) ** 3)).toLocaleString('de-DE'); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  });
+  if (!sl.final) { wrapStart = Date.now(); wrapTimer = setTimeout(() => wrapNext(1), SLIDE_MS); }
+}
+function wrapNext(dir) {
+  const w = ui.wrap; if (!w) return;
+  const n = w.i + dir;
+  if (n < 0) return;
+  if (n >= w.slides.length) return;
+  w.i = n; renderWrap();
+}
+// Tippen: links zurück, rechts weiter · gedrückt halten: pausieren
+document.addEventListener('pointerdown', (e) => {
+  const wrap = e.target.closest?.('[data-wrap-tap]');
+  if (!wrap || e.target.closest('button')) return;
+  wrapPaused = Date.now(); clearTimeout(wrapTimer); wrap.classList.add('paused');
+});
+document.addEventListener('pointerup', (e) => {
+  const wrap = e.target.closest?.('[data-wrap-tap]');
+  if (!wrap || !wrapPaused || e.target.closest('button')) { wrapPaused = 0; return; }
+  const held = Date.now() - wrapPaused; const elapsed = wrapPaused - wrapStart; wrapPaused = 0; wrap.classList.remove('paused');
+  if (held > 350) { wrapStart = Date.now() - elapsed; wrapTimer = setTimeout(() => wrapNext(1), Math.max(800, SLIDE_MS - elapsed)); return; }
+  wrapNext(e.clientX < window.innerWidth / 3 ? -1 : 1);
+});
+
+// ---------------------------------------------------------------- Swipe beim Austausch (Karte ziehen wie bei Dating-Apps)
+let drag = null;
+document.addEventListener('pointerdown', (e) => {
+  const card = e.target.closest?.('[data-swipe]');
+  if (!card || e.target.closest('button')) return;
+  drag = { el: card, x: e.clientX, y: e.clientY, dx: 0, active: false };
+});
+document.addEventListener('pointermove', (e) => {
+  if (!drag) return;
+  const dx = e.clientX - drag.x; const dy = e.clientY - drag.y;
+  if (!drag.active) {
+    if (Math.abs(dx) < 8 || Math.abs(dy) > Math.abs(dx)) { if (Math.abs(dy) > 12) drag = null; return; }
+    drag.active = true; drag.el.style.transition = 'none';
+  }
+  drag.dx = dx;
+  drag.el.style.transform = `translateX(${dx}px) rotate(${dx / 18}deg)`;
+  drag.el.style.setProperty('--yes', Math.max(0, Math.min(1, dx / 100)));
+  drag.el.style.setProperty('--no', Math.max(0, Math.min(1, -dx / 100)));
+});
+function endDrag() {
+  if (!drag) return;
+  const { el, dx, active } = drag; drag = null;
+  if (!active) return;
+  el.style.transition = 'transform .35s cubic-bezier(.2,.8,.2,1)';
+  if (Math.abs(dx) > 100) {
+    el.style.transform = `translateX(${dx > 0 ? 140 : -140}%) rotate(${dx > 0 ? 18 : -18}deg)`;
+    setTimeout(() => (dx > 0 ? ACTIONS['accept-swap']({ id: el.dataset.id }) : ACTIONS['next-cand']()), 220);
+  } else { el.style.transform = ''; el.style.setProperty('--yes', 0); el.style.setProperty('--no', 0); }
+}
+document.addEventListener('pointerup', endDrag);
+document.addEventListener('pointercancel', endDrag);
 
 // ---------------------------------------------------------------- Rendern
 const VIEWS = { today: viewToday, week: viewWeek, shop: viewShop, recipes: viewRecipes, settings: viewSettings };
@@ -917,6 +1068,40 @@ const ACTIONS = {
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   },
   'do-share': (ds) => doShare(ds.kind),
+  'add-recipe': () => openSheet('addRecipe'),
+  'open-import': () => openSheet('import', { input: '' }),
+  'import-run': async () => {
+    const st = ui.sheet; const input = ($('#import-input')?.value || '').trim();
+    st.input = input; st.error = null;
+    if (!input) { st.error = 'Bitte einen Link oder Text einfügen.'; renderSheet(); return; }
+    const url = input.match(/^https?:\/\/\S+$/i)?.[0];
+    let draft = null;
+    if (url) {
+      st.busy = true; renderSheet();
+      try {
+        const res = await Promise.race([fetch(url), new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 7000))]);
+        if (res.ok) draft = IMP.recipeFromHtml(doc(), await res.text(), url);
+        if (!draft) st.error = 'blocked';
+      } catch { st.error = 'blocked'; }
+      st.busy = false;
+    } else {
+      const link = input.match(/https?:\/\/\S+/)?.[0] || '';
+      draft = IMP.draftFromText(doc(), input, link);
+      if (!draft || draft.rows.length < 2 || !draft.steps.length) { st.error = 'Darin habe ich kein vollständiges Rezept gefunden. Kopiere bitte Zutaten und Zubereitung zusammen.'; draft = null; }
+    }
+    if (draft) { ui.sheet = null; openSheet('edit', { draft }); } else renderSheet();
+  },
+  'queue-import': () => {
+    const url = ui.sheet.input.match(/^https?:\/\/\S+$/i)?.[0]; if (!url) return;
+    store.update((d, now) => { d.importQueue = d.importQueue || {}; d.importQueue[C.newId('q')] = { url, deleted: false, t: now }; });
+    ui.sheet.input = ''; ui.sheet.error = null; renderSheet();
+    toast('Vorgemerkt – Claude importiert es beim nächsten Push');
+  },
+  'unqueue-import': (ds) => { store.update((d, now) => { d.importQueue[ds.id] = { ...d.importQueue[ds.id], deleted: true, t: now }; }); renderSheet(); },
+  wrapped: (ds) => openWrapped(ds.period || 'jahr', !!ds.demo),
+  'wrap-close': () => closeWrapped(),
+  'wrap-share': () => { const w = ui.wrap; closeWrapped(); openSheet('share', { title: 'Rückblick teilen', text: W.shareText(w.stats, w.label), link: '' }); },
+  'wrap-again': () => { ui.wrap.i = 0; renderWrap(); },
   'sync-now': () => { sync.syncNow(); },
   'share-connect': () => openSheet('share', { title: 'Partnerin verbinden', text: 'Öffne diesen Link auf deinem iPhone in der Mahlzeit!-App bzw. in Safari, dann sehen wir beide denselben Plan:', link: shareLink(sync.connectPayload()) }),
   'accept-connect': async () => {
@@ -964,7 +1149,7 @@ const FORMS = {
       cuisine: fd.get('cuisine'), effort: fd.get('effort'), diet: fd.get('diet'), cook: fd.get('cook') === '1',
       steps: fd.get('steps').split('\n').map((s) => s.trim()).filter(Boolean),
       lunchbox: { ok: fd.get('lb_ok') === 'on', note: fd.get('lb_note').trim() }, prep: fd.get('prep').trim(),
-      snack: types.includes('snack') ? ['schnell'] : [], ing,
+      snack: types.includes('snack') ? ['schnell'] : [], ing, source: (fd.get('source') || '').trim(),
     });
     if (!recipe.ing.length) { toast('Bitte mindestens eine Zutat mit Menge angeben'); return; }
     const check = C.blockReason({ ...d, customIngredients: { ...d.customIngredients, ...Object.fromEntries(newIngs.map((x) => [x.id, { item: x }])) } }, recipe);

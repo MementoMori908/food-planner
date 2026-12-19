@@ -439,3 +439,59 @@ h3.cat { margin: 0; padding: 16px 18px 6px; font: 650 14px var(--display); color
   .blob { width: 78px; height: 78px; font-size: 42px; }
 }
 @media (max-width: 380px) { .hero-actions .btn svg, .btn-grid .btn svg { display: none; } .hero-actions .btn, .btn-grid .btn { font-size: 14px; padding: 12px 6px; } }
+
+/* Import */
+.import-input { width: 100%; margin-top: 12px; padding: 14px; border-radius: 18px; border: 1px solid var(--line); background: var(--surface); color: var(--text); resize: vertical; }
+.info i { font-style: normal; font-weight: 600; }
+
+/* Swipe-Karte beim Austausch */
+.swipe-hint { text-align: center; font-size: 12.5px; color: var(--muted); margin: 10px 0 -2px; }
+.cand[data-swipe] { position: relative; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; }
+.stamp { position: absolute; top: 18px; padding: 6px 12px; border-radius: 10px; font: 800 18px var(--display); letter-spacing: .04em; text-transform: uppercase; border: 3px solid; pointer-events: none; }
+.stamp.yes { left: 16px; color: #5BC59B; border-color: #5BC59B; transform: rotate(-12deg); opacity: var(--yes, 0); }
+.stamp.no { right: 16px; color: var(--coral); border-color: var(--coral); transform: rotate(12deg); opacity: var(--no, 0); }
+
+/* Rückblick */
+.wrapped { position: fixed; inset: 0; z-index: 90; overflow: hidden; display: flex; flex-direction: column; padding: calc(var(--safe-t) + 14px) 24px calc(var(--safe-b) + 28px); animation: fadeIn .3s var(--ease); --ink: #1C1F22; color: var(--ink); user-select: none; -webkit-user-select: none; }
+.w-coral { background: #FF6B57; } .w-teal { background: #0E5E63; --ink: #F3F1EE; } .w-charcoal { background: #1C1F22; --ink: #F3F1EE; }
+.w-mustard { background: #E8B23A; } .w-lilac { background: #8E7CC3; --ink: #FFFFFF; } .w-lime { background: #B7D96B; }
+.wrapped.glow::before { content: ""; position: absolute; inset: 20% -30% auto; height: 60%; background: radial-gradient(closest-side, rgba(255,107,87,.45), transparent); filter: blur(10px); animation: aura 8s ease-in-out infinite alternate; }
+.w-progress { position: relative; z-index: 2; display: flex; gap: 4px; }
+.w-progress i { flex: 1; height: 3px; border-radius: 3px; background: color-mix(in srgb, var(--ink) 25%, transparent); overflow: hidden; }
+.w-progress i span { display: block; height: 100%; width: 0; background: var(--ink); }
+.w-progress i.full span { width: 100%; }
+.w-progress i.on span { animation-name: wfill; animation-timing-function: linear; animation-fill-mode: forwards; }
+.wrapped.paused .w-progress i.on span { animation-play-state: paused; }
+.w-close { position: absolute; z-index: 3; right: 16px; top: calc(var(--safe-t) + 26px); width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; color: var(--ink); background: color-mix(in srgb, var(--ink) 12%, transparent); }
+.w-shape { position: absolute; border-radius: 42% 58% 63% 37% / 45% 39% 61% 55%; background: color-mix(in srgb, var(--ink) 9%, transparent); animation: morph 10s ease-in-out infinite, spin 30s linear infinite; pointer-events: none; }
+.w-shape.a { width: 70vw; height: 70vw; right: -25vw; top: 12vh; }
+.w-shape.b { width: 45vw; height: 45vw; left: -15vw; bottom: 8vh; animation-duration: 13s, 40s; }
+.w-content { position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 6px; max-width: 520px; margin: 0 auto; width: 100%; }
+.w-content > * { animation: wrise .7s var(--spring) both; }
+.w-content > *:nth-child(2) { animation-delay: .12s; } .w-content > *:nth-child(3) { animation-delay: .24s; } .w-content > *:nth-child(4) { animation-delay: .36s; } .w-content > *:nth-child(n+5) { animation-delay: .5s; }
+.w-kicker { margin: 0; font: 700 15px var(--font); opacity: .8; }
+.w-huge { font: 800 clamp(52px, 17vw, 86px)/.92 var(--display); letter-spacing: -.035em; margin: 6px 0 10px; overflow-wrap: anywhere; }
+.w-huge.small { font-size: clamp(40px, 12vw, 64px); }
+.w-big { font: 800 clamp(30px, 8.5vw, 44px)/1.02 var(--display); letter-spacing: -.02em; margin: 4px 0 8px; overflow-wrap: anywhere; }
+.w-num { font: 800 clamp(84px, 30vw, 150px)/.9 var(--display); letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.coral { color: #FF6B57; }
+.w-sub { font-size: 18px; line-height: 1.4; margin: 6px 0 0; max-width: 30ch; }
+.w-sub.dim { opacity: .75; font-size: 15px; }
+.w-dish { font-size: 96px; line-height: 1; margin-bottom: 4px; animation: float 3s ease-in-out infinite, wrise .7s var(--spring) both !important; }
+.w-rank { margin: 18px 0 0; padding: 0; list-style: none; counter-reset: r 1; display: grid; gap: 8px; }
+.w-rank li { counter-increment: r; display: grid; grid-template-columns: 28px 32px minmax(0, 1fr) auto; align-items: center; gap: 8px; font-size: 15.5px; }
+.w-rank li::before { content: counter(r); font: 800 18px var(--display); opacity: .7; }
+.w-rank b { font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.w-rank em { font-style: normal; font-weight: 700; }
+.w-bars { display: grid; gap: 10px; margin-top: 16px; }
+.w-bar { position: relative; height: 44px; border-radius: 14px; background: color-mix(in srgb, var(--ink) 14%, transparent); overflow: hidden; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; font-weight: 650; }
+.w-bar::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--w); background: color-mix(in srgb, var(--ink) 30%, transparent); border-radius: 14px; transform-origin: left; animation: wbar 1s var(--spring) both; animation-delay: var(--d); }
+.w-bar span, .w-bar b { position: relative; }
+.w-stars { font-size: 36px; letter-spacing: 4px; margin: 4px 0 0; }
+.w-logo img { width: 72px; height: 72px; border-radius: 20px; margin-top: 18px; box-shadow: 0 12px 30px rgba(0,0,0,.2); }
+.wrapped .btn-col { max-width: 360px; }
+.w-ghost { background: color-mix(in srgb, var(--ink) 14%, transparent); color: var(--ink); }
+@keyframes wfill { from { width: 0; } to { width: 100%; } }
+@keyframes wrise { from { opacity: 0; transform: translateY(26px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes wbar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes spin { to { rotate: 360deg; } }

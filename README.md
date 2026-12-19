@@ -32,6 +32,12 @@ Anbieter: **Cloudflare Pages** (kostenlos, HTTPS inklusive, keine Kreditkarte).
 
 Supabase entfällt. Die Synchronisierung zwischen euren iPhones kommt mit der Einrichtung auf GitHub (privates Daten-Repo). Bis dahin speichert die App lokal; Pläne, Rezepte und Listen lassen sich über „Teilen“ austauschen.
 
+## Rezepte importieren
+Rezepte → **+** → **Aus dem Internet importieren**. Seiten, die strukturierte Rezeptdaten anbieten und das Mitlesen erlauben, werden direkt eingelesen. Bei den meisten großen Portalen blockiert der Browser das (CORS). Dann: Seite in Safari öffnen → Leseansicht → Text kopieren und einfügen – oder den Link für den nächsten wöchentlichen Push vormerken.
+
+## Rückblick
+Einstellungen → **Rückblick**: Jahresrückblick im Story-Stil. Ab dem 10. Dezember erscheint er auch auf der Heute-Ansicht. Mit „Beispieldaten ausprobieren“ lässt er sich sofort ansehen.
+
 ## Neue Rezepte
 
 Zusätzliche Rezepte liegen in `recipes-extra.json`. Ein wöchentlicher Rezept-Push erweitert diese Datei; die App lädt sie beim Öffnen und markiert neue Rezepte 14 Tage lang mit „Neu“.
