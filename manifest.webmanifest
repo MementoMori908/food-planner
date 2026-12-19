@@ -1,6 +1,6 @@
 {
-  "name": "Unser Food Planner",
-  "short_name": "Food Planner",
+  "name": "Mahlzeit!",
+  "short_name": "Mahlzeit!",
   "description": "Unsere gemeinsame Wochen- und Essensplanung mit Einkaufslisten und Lunchboxen.",
   "lang": "de",
   "start_url": "./",

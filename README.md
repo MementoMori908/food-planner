@@ -1,4 +1,4 @@
-# Unser Food Planner – Anleitung
+# Mahlzeit! – Anleitung
 
 Eine iPhone-Web-App (PWA) für eure Wochenplanung: Tagesansicht, Wochenplan, zwei Einkaufslisten, Rezepte, Snacks, Lunchboxen und Teilen. Sie braucht keinen Build-Schritt und keine Entwicklungsumgebung. Ihr ladet einfach die Dateien hoch.
 

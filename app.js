@@ -4,7 +4,7 @@ import * as store from './store.js';
 import * as sync from './sync.js';
 import { CATEGORIES, CUISINES, SNACK_CATS } from './data.js';
 
-export const APP_VERSION = '2.2.0';
+export const APP_VERSION = '2.2.1';
 
 // ---------------------------------------------------------------- Hilfsfunktionen
 const $ = (sel, el = document) => el.querySelector(sel);
@@ -437,7 +437,7 @@ function viewSettings() {
   const excl = s.excluded.map((t) => `<span class="chip">${esc(t)}<button data-action="remove-excl" data-term="${esc(t)}" aria-label="${esc(t)} entfernen">${ICON.close}</button></span>`).join('');
   const history = Object.keys(d.weeks).filter((w) => w < cw).sort().reverse();
   const theme = lsGet('ufp:theme', 'dark');
-  return `${header('Einstellungen', 'Food Planner', `<button class="icon-btn" data-action="go" data-route="today" aria-label="Schließen">${ICON.close}</button>`)}
+  return `${header('Einstellungen', 'Mahlzeit!', `<button class="icon-btn" data-action="go" data-route="today" aria-label="Schließen">${ICON.close}</button>`)}
   <h2 class="section">Darstellung</h2><section class="card settings">
     <div class="set-block">${seg([['dark', 'Dunkel'], ['light', 'Hell'], ['auto', 'Automatisch']].map(([v, l]) => ({ v, attrs: `data-action="theme" data-t="${v}"`, html: l })), theme)}</div></section>
   <h2 class="section">${pname('A')}</h2><section class="card settings">${person('A')}</section>
@@ -578,7 +578,7 @@ function confirmSheet({ title, text, okLabel, danger }) {
 }
 function sharedSheet({ payload }) {
   if (payload.type === 'connect') {
-    return `<p class="eyebrow">Gemeinsamer Haushalt</p><h2 class="sheet-title">Mit eurem Food Planner verbinden?</h2>
+    return `<p class="eyebrow">Gemeinsamer Haushalt</p><h2 class="sheet-title">Mit eurer Mahlzeit!-App verbinden?</h2>
     <p class="muted-text center">Dieses Gerät übernimmt den gemeinsamen Wochenplan und die Einkaufslisten aus ${esc(payload.o)}/${esc(payload.r)}. Änderungen gleichen sich danach automatisch ab.</p>
     <div class="btn-col"><button class="btn primary big" data-action="accept-connect">Verbinden</button><button class="btn big" data-action="close-sheet">Abbrechen</button></div>`;
   }
@@ -918,7 +918,7 @@ const ACTIONS = {
   },
   'do-share': (ds) => doShare(ds.kind),
   'sync-now': () => { sync.syncNow(); },
-  'share-connect': () => openSheet('share', { title: 'Partnerin verbinden', text: 'Öffne diesen Link auf deinem iPhone in der Food-Planner-App bzw. in Safari, dann sehen wir beide denselben Plan:', link: shareLink(sync.connectPayload()) }),
+  'share-connect': () => openSheet('share', { title: 'Partnerin verbinden', text: 'Öffne diesen Link auf deinem iPhone in der Mahlzeit!-App bzw. in Safari, dann sehen wir beide denselben Plan:', link: shareLink(sync.connectPayload()) }),
   'accept-connect': async () => {
     const p = ui.sheet.payload; closeSheet(); toast('Verbinde …');
     await sync.connect({ owner: p.o, repo: p.r, token: p.t });
