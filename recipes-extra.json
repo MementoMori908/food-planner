@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "updated": "2026-12-19",
+  "note": "Zusätzliche Rezepte. Wird vom wöchentlichen Rezept-Push erweitert. Mengen beziehen sich auf 'servings'.",
+  "ingredients": [
+    { "id": "lauch", "name": "Lauch", "unit": "Stk", "cat": "obst", "pack": null, "keep": 10 },
+    { "id": "kuerbis", "name": "Hokkaido-Kürbis", "unit": "g", "cat": "obst", "pack": { "size": 1000, "label": "Kürbis (ca. 1 kg)" }, "keep": 30 },
+    { "id": "mango", "name": "Mango", "unit": "Stk", "cat": "obst", "pack": null, "keep": 5 },
+    { "id": "ricotta", "name": "Ricotta", "unit": "g", "cat": "kuehl", "pack": { "size": 250, "label": "Becher 250 g" }, "keep": 5 },
+    { "id": "cannelloni", "name": "Cannelloni", "unit": "g", "cat": "vorrat", "pack": { "size": 250, "label": "Packung 250 g" }, "keep": 365, "shelf": true },
+    { "id": "weisse_bohnen", "name": "Weiße Bohnen (Dose)", "unit": "g", "cat": "vorrat", "pack": { "size": 250, "label": "Dose (250 g abgetropft)" }, "keep": 365, "shelf": true },
+    { "id": "polenta", "name": "Polenta (Instant)", "unit": "g", "cat": "vorrat", "pack": { "size": 500, "label": "Packung 500 g" }, "keep": 365, "shelf": true },
+    { "id": "tk_bohnen", "name": "Grüne Bohnen (TK)", "unit": "g", "cat": "tk", "pack": { "size": 450, "label": "Packung 450 g" }, "keep": 90, "shelf": true }
+  ],
+  "recipes": [
+    {
+      "id": "e_kuerbisfeta", "added": "2026-12-19", "name": "Ofen-Kürbis mit Beluga-Linsen & Feta", "emoji": "🎃", "types": ["abend"],
+      "cuisine": "mediterran", "protein": "Hülsenfrüchte", "diet": "vegetarisch", "time": 40, "active": 12, "effort": "aufwendig", "servings": 2,
+      "lunchbox": { "ok": true, "note": "Schmeckt warm und kalt als Salat." },
+      "ing": [["kuerbis", 700], ["beluga", 120], ["feta", 120], ["rucola", 60], ["rote_zwiebel", 1], ["balsamico", 2], ["honig", 1], ["olivenoel", 2], ["chili", 0.25]],
+      "steps": ["Ofen auf 200 °C Umluft vorheizen. Kürbis entkernen und mit Schale in Spalten schneiden.", "Kürbis und Zwiebelspalten mit 1 EL Öl, Chili und Salz aufs Blech geben, 30 Min. backen.", "Linsen in Wasser 20 Min. bissfest garen und abgießen.", "Balsamico, Honig, restliches Öl und Salz verrühren, mit den Linsen mischen.", "Linsen, Kürbis und Rucola anrichten, Feta darüberbröseln."]
+    },
+    {
+      "id": "e_lachslauchpasta", "added": "2026-12-19", "name": "Lachs-Lauch-Pasta mit Zitrone", "emoji": "🍝", "types": ["abend"],
+      "cuisine": "italienisch", "protein": "Fisch", "diet": "pescetarisch", "time": 20, "effort": "schnell", "servings": 2,
+      "lunchbox": { "ok": true, "note": "Mit einem Schuss Wasser aufwärmen." },
+      "ing": [["nudeln", 160], ["lachs", 250], ["lauch", 1], ["frischkaese", 80], ["zitrone", 1], ["dill", 0.5], ["olivenoel", 1]],
+      "steps": ["Nudeln bissfest kochen, eine Tasse Kochwasser aufheben.", "Lauch in Ringe schneiden und im Öl 5 Min. weich dünsten.", "Lachs würfeln, 3 Min. mitgaren.", "Frischkäse, Zitronenabrieb, -saft und etwas Kochwasser unterrühren.", "Nudeln untermischen, mit Dill, Salz und Pfeffer abschmecken."]
+    },
+    {
+      "id": "e_cannelloni", "added": "2026-12-19", "name": "Spinat-Ricotta-Cannelloni", "emoji": "🧀", "types": ["abend"],
+      "cuisine": "italienisch", "protein": "Milchprodukte", "diet": "vegetarisch", "time": 50, "active": 15, "effort": "aufwendig", "servings": 2,
+      "lunchbox": { "ok": true, "note": "Sehr gut aufwärmbar." },
+      "ing": [["cannelloni", 140], ["ricotta", 250], ["spinat", 150], ["passata", 500], ["knoblauch", 1], ["mozzarella", 125], ["oregano", 1], ["parmesan", 20]],
+      "steps": ["Ofen auf 180 °C Umluft vorheizen.", "Spinat grob hacken, mit Ricotta, Parmesan, Salz und Pfeffer verrühren.", "Passata mit Knoblauch, Oregano und Salz würzen, die Hälfte in eine Auflaufform geben.", "Cannelloni mit der Spinatmasse füllen (geht gut mit einem Teelöffel), in die Form legen, restliche Sauce darüber.", "Mit Mozzarella belegen und 35 Min. backen."]
+    },
+    {
+      "id": "e_bibimbap", "added": "2026-12-19", "name": "Bibimbap-Bowl mit Spiegelei", "emoji": "🍳", "types": ["abend"],
+      "cuisine": "asiatisch", "protein": "Ei", "diet": "vegetarisch", "time": 25, "effort": "schnell", "servings": 2,
+      "lunchbox": { "ok": true, "note": "Ei zu Hause durchgaren, Bowl kalt oder kurz erwärmt." },
+      "ing": [["reis", 130], ["eier", 2], ["karotte", 2], ["spinat", 100], ["champignons", 150], ["tk_edamame", 100], ["sojasauce", 2], ["sesam", 10], ["chili", 0.5], ["honig", 1], ["olivenoel", 1]],
+      "steps": ["Reis nach Packungsangabe garen.", "Karotten in Streifen, Pilze in Scheiben schneiden.", "Gemüse und Edamame nacheinander kurz in etwas Öl braten, Spinat zuletzt zusammenfallen lassen.", "Sojasauce, Honig und Chili verrühren. Spiegeleier braten.", "Reis in Schalen füllen, Gemüse ringförmig anrichten, Ei obenauf, mit Sauce und Sesam servieren."]
+    },
+    {
+      "id": "e_polenta", "added": "2026-12-19", "name": "Cremige Polenta mit Ofentomaten & Mozzarella", "emoji": "🍅", "types": ["abend"],
+      "cuisine": "italienisch", "protein": "Milchprodukte", "diet": "vegetarisch", "time": 25, "effort": "schnell", "servings": 2,
+      "lunchbox": { "ok": false, "note": "" },
+      "ing": [["polenta", 140], ["milch", 300], ["gemuesebruehe", 1], ["kirschtomaten", 350], ["mozzarella", 125], ["parmesan", 20], ["basilikum", 0.5], ["knoblauch", 1], ["olivenoel", 1]],
+      "steps": ["Ofen auf 220 °C Umluft vorheizen. Tomaten mit Knoblauch, Öl und Salz 15 Min. rösten.", "Milch mit 300 ml Wasser und Brühe aufkochen, Polenta einrühren, 5 Min. unter Rühren quellen lassen.", "Parmesan unter die Polenta rühren.", "Polenta in Teller geben, Tomaten und zerzupften Mozzarella darauf, mit Basilikum servieren."]
+    },
+    {
+      "id": "e_mapotofu", "added": "2026-12-19", "name": "Mapo-Tofu-Pfanne mit Reis", "emoji": "🌶️", "types": ["abend"],
+      "cuisine": "asiatisch", "protein": "Tofu", "diet": "vegetarisch", "time": 20, "effort": "schnell", "servings": 2,
+      "lunchbox": { "ok": true, "note": "Gut aufwärmbar." },
+      "ing": [["tofu", 400], ["reis", 130], ["champignons", 150], ["fruehlingszwiebel", 3], ["knoblauch", 2], ["ingwer", 10], ["sojasauce", 3], ["tomatenmark", 1], ["chili", 0.5], ["tk_erbsen", 100], ["olivenoel", 1]],
+      "steps": ["Reis nach Packungsangabe garen.", "Pilze fein hacken und im Öl krümelig braten, Knoblauch, Ingwer und Chili 1 Min. mitbraten.", "Tomatenmark, Sojasauce und 150 ml Wasser einrühren.", "Tofu würfeln und mit den Erbsen 5 Min. in der Sauce ziehen lassen.", "Mit Frühlingszwiebeln bestreuen und mit Reis servieren."]
+    },
+    {
+      "id": "e_lachskartoffel", "added": "2026-12-19", "name": "Ofenkartoffeln mit Lachs & Kräuterquark", "emoji": "🥔", "types": ["abend"],
+      "cuisine": "deutsch", "protein": "Fisch", "diet": "pescetarisch", "time": 45, "active": 12, "effort": "aufwendig", "servings": 2,
+      "lunchbox": { "ok": true, "note": "Kartoffeln und Lachs aufwärmen, Quark kalt dazu." },
+      "ing": [["kartoffel", 700], ["lachs", 250], ["magerquark", 250], ["dill", 0.5], ["fruehlingszwiebel", 2], ["gurke", 0.5], ["zitrone", 0.5], ["olivenoel", 1.5]],
+      "steps": ["Ofen auf 200 °C Umluft vorheizen. Kartoffeln halbieren, mit Öl und Salz 25 Min. backen.", "Lachs salzen, mit Zitronenscheiben dazulegen und 12–15 Min. mitbacken.", "Quark mit etwas Wasser, Dill, Frühlingszwiebeln, geraspelter Gurke, Salz und Pfeffer verrühren.", "Alles zusammen servieren."]
+    },
+    {
+      "id": "e_halloumitikka", "added": "2026-12-19", "name": "Halloumi-Tikka mit Erbsenreis", "emoji": "🍛", "types": ["abend"],
+      "cuisine": "indisch", "protein": "Milchprodukte", "diet": "vegetarisch", "time": 25, "effort": "schnell", "servings": 2,
+      "lunchbox": { "ok": true, "note": "Gut aufwärmbar." },
+      "ing": [["halloumi", 225], ["reis", 130], ["tk_erbsen", 150], ["tomaten_dose", 400], ["joghurt", 150], ["zwiebel", 1], ["knoblauch", 2], ["ingwer", 10], ["garam_masala", 2], ["paprikapulver", 1], ["koriander", 0.5], ["olivenoel", 1]],
+      "steps": ["Reis garen, Erbsen die letzten 4 Min. mitgaren.", "Halloumi würfeln und in einer Pfanne ohne Fett goldbraun braten, herausnehmen.", "Zwiebel, Knoblauch und Ingwer im Öl anschwitzen, Gewürze 1 Min. mitrösten.", "Tomaten 8 Min. einköcheln lassen, vom Herd nehmen, 100 g Joghurt einrühren.", "Halloumi in die Sauce geben, mit Erbsenreis, restlichem Joghurt und Koriander servieren."]
+    },
+    {
+      "id": "e_enchiladas", "added": "2026-12-19", "name": "Süßkartoffel-Bohnen-Enchiladas", "emoji": "🌯", "types": ["abend"],
+      "cuisine": "mexikanisch", "protein": "Hülsenfrüchte", "diet": "vegetarisch", "time": 45, "active": 20, "effort": "aufwendig", "servings": 2,
+      "lunchbox": { "ok": true, "note": "In Stücke geschnitten gut aufwärmbar." },
+      "ing": [["wraps", 4], ["suesskartoffel", 400], ["schwarze_bohnen", 250], ["mais", 140], ["passata", 400], ["reibekaese", 60], ["kreuzkuemmel", 1], ["paprikapulver", 1], ["chili", 0.5], ["joghurt", 100], ["limette", 0.5]],
+      "steps": ["Ofen auf 200 °C Umluft vorheizen. Süßkartoffel würfeln und in wenig Wasser 8 Min. weich garen.", "Mit Bohnen, Mais, Gewürzen und Salz mischen, leicht zerdrücken.", "Füllung auf die Wraps verteilen, aufrollen und in eine Form legen.", "Passata mit Salz und Chili würzen, darübergießen, mit Käse bestreuen.", "20 Min. backen. Mit Limetten-Joghurt servieren."]
+    },
+    {
+      "id": "e_gigantes", "added": "2026-12-19", "name": "Griechische Ofenbohnen mit Feta", "emoji": "🫘", "types": ["abend"],
+      "cuisine": "griechisch", "protein": "Hülsenfrüchte", "diet": "vegetarisch", "time": 40, "active": 10, "effort": "aufwendig", "servings": 2,
+      "lunchbox": { "ok": true, "note": "Am nächsten Tag noch besser." },
+      "ing": [["weisse_bohnen", 500], ["tomaten_dose", 400], ["zwiebel", 1], ["knoblauch", 2], ["karotte", 1], ["oregano", 1], ["feta", 100], ["petersilie", 0.5], ["vollkornbrot", 2], ["olivenoel", 1.5]],
+      "steps": ["Ofen auf 190 °C Umluft vorheizen.", "Zwiebel, Knoblauch und Karotte fein würfeln und im Öl 5 Min. anschwitzen.", "Tomaten, Oregano und 100 ml Wasser dazugeben, salzen, Bohnen unterheben.", "In eine Form geben und 25 Min. backen, bis die Sauce dick ist.", "Mit Feta und Petersilie bestreuen, mit Brot servieren."]
+    },
+    {
+      "id": "e_roesti", "added": "2026-12-19", "name": "Kartoffelrösti mit Räucherlachs & Dill-Joghurt", "emoji": "🥔", "types": ["abend"],
+      "cuisine": "skandinavisch", "protein": "Fisch", "diet": "pescetarisch", "time": 30, "effort": "schnell", "servings": 2,
+      "lunchbox": { "ok": false, "note": "" },
+      "ing": [["kartoffel", 600], ["eier", 1], ["raeucherlachs", 150], ["joghurt", 150], ["dill", 0.5], ["zitrone", 0.5], ["salat", 1], ["olivenoel", 2]],
+      "steps": ["Kartoffeln schälen, grob raspeln und kräftig ausdrücken.", "Mit Ei, Salz und Pfeffer mischen.", "Im Öl portionsweise flache Rösti je Seite 4–5 Min. goldbraun braten.", "Joghurt mit Dill, Zitronensaft und Salz verrühren.", "Rösti mit Lachs, Dill-Joghurt und Salat servieren."]
+    },
+    {
+      "id": "e_frittata", "added": "2026-12-19", "name": "Gemüse-Frittata mit Feta", "emoji": "🥚", "types": ["abend"],
+      "cuisine": "italienisch", "protein": "Ei", "diet": "vegetarisch", "time": 25, "effort": "schnell", "servings": 2,
+      "lunchbox": { "ok": true, "note": "Kalt in Stücken ideal für die Box." },
+      "ing": [["eier", 6], ["zucchini", 1], ["paprika", 1], ["spinat", 80], ["feta", 80], ["milch", 50], ["salat", 1], ["balsamico", 1], ["olivenoel", 1.5]],
+      "steps": ["Ofengrill auf 220 °C vorheizen.", "Zucchini und Paprika würfeln und in einer ofenfesten Pfanne im Öl 6 Min. braten, Spinat zufügen.", "Eier mit Milch, Salz und Pfeffer verquirlen, darübergießen, Feta darüberbröseln.", "Bei kleiner Hitze 6 Min. stocken lassen, dann 4 Min. unter dem Grill bräunen.", "Mit Salat und Balsamico servieren."]
+    },
+    {
+      "id": "e_thaibasilikum", "added": "2026-12-19", "name": "Thai-Basilikum-Tofu mit grünen Bohnen", "emoji": "🌿", "types": ["abend"],
+      "cuisine": "asiatisch", "protein": "Tofu", "diet": "vegetarisch", "time": 20, "effort": "schnell", "servings": 2,
+      "lunchbox": { "ok": true, "note": "Gut aufwärmbar." },
+      "ing": [["tofu", 400], ["tk_bohnen", 250], ["reis", 130], ["knoblauch", 3], ["chili", 0.5], ["sojasauce", 3], ["honig", 1], ["basilikum", 1], ["limette", 0.5], ["olivenoel", 1.5]],
+      "steps": ["Reis nach Packungsangabe garen.", "Tofu zerbröseln und im Öl kräftig anbraten.", "Bohnen, Knoblauch und Chili dazugeben und 5 Min. braten.", "Sojasauce, Honig und 3 EL Wasser zugeben, Basilikum unterheben.", "Mit Limettensaft abschmecken und mit Reis servieren."]
+    },
+    {
+      "id": "e_tortilla", "added": "2026-12-19", "name": "Spanische Kartoffel-Tortilla mit Paprika", "emoji": "🥘", "types": ["abend"],
+      "cuisine": "spanisch", "protein": "Ei", "diet": "vegetarisch", "time": 40, "active": 20, "effort": "aufwendig", "servings": 2,
+      "lunchbox": { "ok": true, "note": "Kalt ein Klassiker." },
+      "ing": [["kartoffel", 500], ["eier", 6], ["zwiebel", 1], ["paprika", 1], ["paprikapulver", 1], ["salat", 1], ["tomate", 2], ["olivenoel", 2]],
+      "steps": ["Kartoffeln in dünne Scheiben, Zwiebel und Paprika in Streifen schneiden.", "In einer beschichteten Pfanne im Öl zugedeckt 15 Min. weich garen.", "Eier mit Paprikapulver und Salz verquirlen, Gemüse untermischen und zurück in die Pfanne geben.", "Bei kleiner Hitze 8 Min. stocken lassen, mit einem Teller wenden, 4 Min. fertig garen.", "Mit Tomaten-Salat servieren."]
+    },
+    {
+      "id": "e_harissacouscous", "added": "2026-12-19", "name": "Würzige Gemüse-Couscous-Pfanne mit Kichererbsen", "emoji": "🥙", "types": ["abend"],
+      "cuisine": "orientalisch", "protein": "Hülsenfrüchte", "diet": "vegetarisch", "time": 25, "effort": "schnell", "servings": 2,
+      "lunchbox": { "ok": true, "note": "Kalt oder warm." },
+      "ing": [["couscous", 140], ["kichererbsen", 240], ["zucchini", 1], ["karotte", 2], ["rote_zwiebel", 1], ["kreuzkuemmel", 1], ["paprikapulver", 1], ["zimt", 0.25], ["joghurt", 150], ["petersilie", 0.5], ["zitrone", 0.5], ["olivenoel", 1.5]],
+      "steps": ["Couscous mit gleicher Menge kochendem Wasser und Salz 5 Min. quellen lassen.", "Gemüse würfeln und mit den Kichererbsen im Öl 8 Min. braten.", "Gewürze 1 Min. mitrösten, salzen.", "Couscous untermischen, mit Zitronensaft und Petersilie abschmecken.", "Mit Joghurt servieren."]
+    },
+    {
+      "id": "e_garnelenwok", "added": "2026-12-19", "name": "Garnelen-Brokkoli-Wok mit Ingwer", "emoji": "🍤", "types": ["abend"],
+      "cuisine": "asiatisch", "protein": "Seafood", "diet": "pescetarisch", "time": 20, "effort": "schnell", "servings": 2,
+      "ahead": "Garnelen für morgen in den Kühlschrank legen (auftauen)",
+      "lunchbox": { "ok": true, "note": "Gut aufwärmbar." },
+      "ing": [["garnelen", 250], ["brokkoli", 400], ["paprika", 1], ["reisnudeln", 140], ["ingwer", 15], ["knoblauch", 2], ["sojasauce", 3], ["honig", 1], ["limette", 0.5], ["sesam", 10], ["olivenoel", 1.5]],
+      "steps": ["Reisnudeln nach Packungsangabe einweichen.", "Brokkoli in Röschen, Paprika in Streifen schneiden.", "Gemüse im heißen Öl 5 Min. braten, Ingwer und Knoblauch 1 Min. mit.", "Garnelen 3 Min. mitbraten.", "Nudeln, Sojasauce, Honig und Limettensaft unterschwenken, mit Sesam bestreuen."]
+    },
+    {
+      "id": "e_lachswrap", "added": "2026-12-19", "name": "Räucherlachs-Avocado-Wrap", "emoji": "🌯", "types": ["mittag"],
+      "cuisine": "skandinavisch", "protein": "Fisch", "diet": "pescetarisch", "time": 7, "cook": false, "servings": 1,
+      "ing": [["wraps", 2], ["raeucherlachs", 60], ["avocado", 0.5], ["frischkaese", 30], ["gurke", 0.25], ["rucola", 20], ["zitrone", 0.25]],
+      "steps": ["Wraps mit Frischkäse bestreichen.", "Avocado zerdrücken, mit Zitronensaft und Salz würzen und daraufstreichen.", "Lachs, Gurkenstreifen und Rucola darauflegen.", "Fest aufrollen und halbieren."]
+    },
+    {
+      "id": "e_bohnencaprese", "added": "2026-12-19", "name": "Caprese mit weißen Bohnen", "emoji": "🍅", "types": ["mittag", "lunchbox"],
+      "cuisine": "italienisch", "protein": "Hülsenfrüchte", "diet": "vegetarisch", "time": 8, "cook": false, "servings": 1,
+      "lunchbox": { "ok": true, "note": "Kalt, Dressing separat." },
+      "ing": [["weisse_bohnen", 125], ["tomate", 2], ["mozzarella", 60], ["basilikum", 0.25], ["balsamico", 1], ["olivenoel", 1], ["vollkornbrot", 1]],
+      "steps": ["Bohnen abspülen und abtropfen lassen.", "Tomaten und Mozzarella in Stücke schneiden.", "Alles mit Basilikum, Balsamico, Öl, Salz und Pfeffer mischen.", "Mit Brot servieren."]
+    },
+    {
+      "id": "e_halloumiwrap", "added": "2026-12-19", "name": "Halloumi-Wrap mit Gurke & Joghurt", "emoji": "🧀", "types": ["mittag"],
+      "cuisine": "griechisch", "protein": "Milchprodukte", "diet": "vegetarisch", "time": 12, "servings": 1,
+      "ing": [["wraps", 2], ["halloumi", 80], ["gurke", 0.25], ["tomate", 1], ["joghurt", 50], ["salat", 0.25], ["oregano", 0.25]],
+      "steps": ["Halloumi in Scheiben schneiden und ohne Fett je Seite 2 Min. braten.", "Joghurt mit Oregano und Salz verrühren.", "Wraps mit Joghurt bestreichen, mit Halloumi, Gurke, Tomate und Salat belegen.", "Aufrollen und halbieren."]
+    },
+    {
+      "id": "e_omelettwrap", "added": "2026-12-19", "name": "Spinat-Feta-Omelett im Wrap", "emoji": "🥚", "types": ["mittag"],
+      "cuisine": "international", "protein": "Ei", "diet": "vegetarisch", "time": 12, "servings": 1,
+      "ing": [["eier", 2], ["spinat", 40], ["feta", 30], ["wraps", 1], ["kirschtomaten", 80], ["olivenoel", 0.5]],
+      "steps": ["Eier mit Salz und Pfeffer verquirlen.", "Spinat im Öl kurz zusammenfallen lassen, Eier darübergießen.", "Wrap direkt auf das noch flüssige Ei legen, kurz andrücken und mit der Pfanne wenden.", "Feta darüberbröseln, einrollen und mit Tomaten servieren."]
+    },
+    {
+      "id": "e_mangoquinoa", "added": "2026-12-19", "name": "Mango-Quinoa-Salat mit Edamame", "emoji": "🥭", "types": ["lunchbox"],
+      "cuisine": "asiatisch", "protein": "Soja", "diet": "vegetarisch", "time": 20, "active": 10, "servings": 1,
+      "lunchbox": { "ok": true, "note": "Kalt essen." },
+      "ing": [["quinoa", 60], ["tk_edamame", 70], ["mango", 0.5], ["paprika", 0.5], ["fruehlingszwiebel", 1], ["limette", 0.5], ["sojasauce", 1], ["koriander", 0.25]],
+      "steps": ["Quinoa heiß abspülen und 15 Min. in doppelter Menge Wasser garen, Edamame die letzten 3 Min. mitgaren.", "Mango und Paprika würfeln, Frühlingszwiebel in Ringe schneiden.", "Alles mit Limettensaft, Sojasauce und Koriander mischen."]
+    },
+    {
+      "id": "e_linsennudelsalat", "added": "2026-12-19", "name": "Linsennudel-Salat mit Feta & Rucola", "emoji": "🥗", "types": ["lunchbox", "mittag"],
+      "cuisine": "mediterran", "protein": "Hülsenfrüchte", "diet": "vegetarisch", "time": 15, "servings": 1,
+      "lunchbox": { "ok": true, "note": "Kalt, Rucola erst morgens unterheben." },
+      "ing": [["linsennudeln", 70], ["kirschtomaten", 100], ["gurke", 0.25], ["feta", 40], ["rucola", 25], ["oliven", 15], ["balsamico", 1], ["olivenoel", 1]],
+      "steps": ["Nudeln nach Packungsangabe kochen und kalt abspülen.", "Tomaten halbieren, Gurke würfeln.", "Alles mit Oliven, Balsamico, Öl, Salz und Pfeffer mischen.", "Feta und Rucola obenauf geben."]
+    },
+    {
+      "id": "e_reissalat", "added": "2026-12-19", "name": "Bunter Reissalat mit Erbsen & Ei", "emoji": "🍚", "types": ["lunchbox"],
+      "cuisine": "international", "protein": "Ei", "diet": "vegetarisch", "time": 20, "active": 10, "servings": 1,
+      "lunchbox": { "ok": true, "note": "Kalt essen." },
+      "ing": [["reis", 60], ["tk_erbsen", 60], ["eier", 1], ["paprika", 0.5], ["mais", 40], ["joghurt", 40], ["senf", 0.5], ["petersilie", 0.25]],
+      "steps": ["Reis garen, Erbsen die letzten 3 Min. mitgaren, abkühlen lassen.", "Ei 9 Min. hart kochen, abschrecken und würfeln.", "Paprika würfeln.", "Joghurt mit Senf, Salz und Pfeffer verrühren und alles mischen."]
+    },
+    {
+      "id": "e_chiamango", "added": "2026-12-19", "name": "Chia-Pudding mit Mango", "emoji": "🥭", "types": ["fruehstueck"],
+      "cuisine": "international", "protein": "Milchprodukte", "diet": "vegetarisch", "time": 4, "cook": false, "servings": 1,
+      "ahead": "Chia-Pudding für morgen ansetzen (4 Min.)",
+      "ing": [["chiasamen", 25], ["milch", 150], ["skyr", 100], ["mango", 0.5], ["nuesse", 10]],
+      "steps": ["Chiasamen mit Milch verrühren, nach 5 Min. noch einmal umrühren.", "Über Nacht in den Kühlschrank stellen.", "Morgens Skyr unterrühren, mit Mango und Nüssen toppen."]
+    },
+    {
+      "id": "e_huettenbowl", "added": "2026-12-19", "name": "Herzhafte Hüttenkäse-Bowl", "emoji": "🥒", "types": ["fruehstueck"],
+      "cuisine": "international", "protein": "Milchprodukte", "diet": "vegetarisch", "time": 4, "cook": false, "servings": 1,
+      "ing": [["huettenkaese", 200], ["gurke", 0.25], ["kirschtomaten", 80], ["knaeckebrot", 2], ["sesam", 5]],
+      "steps": ["Hüttenkäse in eine Schüssel geben.", "Gurke und Tomaten klein schneiden und darauf verteilen.", "Mit Sesam, Salz und Pfeffer bestreuen, Knäckebrot dazu."]
+    },
+    {
+      "id": "e_burrito", "added": "2026-12-19", "name": "Frühstücks-Burrito mit Ei & Bohnen", "emoji": "🌯", "types": ["fruehstueck"],
+      "cuisine": "mexikanisch", "protein": "Ei", "diet": "vegetarisch", "time": 15, "servings": 1,
+      "ing": [["eier", 2], ["schwarze_bohnen", 60], ["wraps", 1], ["reibekaese", 20], ["tomate", 1], ["avocado", 0.25], ["olivenoel", 0.5]],
+      "steps": ["Bohnen mit Salz in der Pfanne erwärmen und leicht zerdrücken.", "Eier im Öl als Rührei stocken lassen.", "Wrap kurz erwärmen, mit Bohnen, Ei, Käse, Tomatenwürfeln und Avocado füllen.", "Einrollen und halbieren."]
+    }
+  ]
+}
