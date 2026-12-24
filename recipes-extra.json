@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "updated": "2026-12-19",
+  "version": 2,
+  "updated": "2026-12-24",
   "note": "Zusätzliche Rezepte. Wird vom wöchentlichen Rezept-Push erweitert. Mengen beziehen sich auf 'servings'.",
   "ingredients": [
     { "id": "lauch", "name": "Lauch", "unit": "Stk", "cat": "obst", "pack": null, "keep": 10 },
@@ -10,7 +10,12 @@
     { "id": "cannelloni", "name": "Cannelloni", "unit": "g", "cat": "vorrat", "pack": { "size": 250, "label": "Packung 250 g" }, "keep": 365, "shelf": true },
     { "id": "weisse_bohnen", "name": "Weiße Bohnen (Dose)", "unit": "g", "cat": "vorrat", "pack": { "size": 250, "label": "Dose (250 g abgetropft)" }, "keep": 365, "shelf": true },
     { "id": "polenta", "name": "Polenta (Instant)", "unit": "g", "cat": "vorrat", "pack": { "size": 500, "label": "Packung 500 g" }, "keep": 365, "shelf": true },
-    { "id": "tk_bohnen", "name": "Grüne Bohnen (TK)", "unit": "g", "cat": "tk", "pack": { "size": 450, "label": "Packung 450 g" }, "keep": 90, "shelf": true }
+    { "id": "tk_bohnen", "name": "Grüne Bohnen (TK)", "unit": "g", "cat": "tk", "pack": { "size": 450, "label": "Packung 450 g" }, "keep": 90, "shelf": true },
+    {"id": "wirsing", "name": "Wirsing", "unit": "g", "cat": "obst", "pack": {"size": 800, "label": "Wirsingkopf (ca. 800 g)"}, "keep": 14},
+    {"id": "rote_bete", "name": "Rote Bete (vorgegart)", "unit": "g", "cat": "obst", "pack": {"size": 500, "label": "Vakuumpack 500 g"}, "keep": 14},
+    {"id": "birne", "name": "Birne", "unit": "Stk", "cat": "obst", "pack": null, "keep": 7},
+    {"id": "feldsalat", "name": "Feldsalat", "unit": "g", "cat": "obst", "pack": {"size": 100, "label": "Schale 100 g"}, "keep": 4},
+    {"id": "mehl", "name": "Weizenmehl", "unit": "g", "cat": "vorrat", "pack": {"size": 1000, "label": "Packung 1 kg"}, "keep": 365, "shelf": true}
   ],
   "recipes": [
     {
@@ -190,6 +195,61 @@
       "cuisine": "mexikanisch", "protein": "Ei", "diet": "vegetarisch", "time": 15, "servings": 1,
       "ing": [["eier", 2], ["schwarze_bohnen", 60], ["wraps", 1], ["reibekaese", 20], ["tomate", 1], ["avocado", 0.25], ["olivenoel", 0.5]],
       "steps": ["Bohnen mit Salz in der Pfanne erwärmen und leicht zerdrücken.", "Eier im Öl als Rührei stocken lassen.", "Wrap kurz erwärmen, mit Bohnen, Ei, Käse, Tomatenwürfeln und Avocado füllen.", "Einrollen und halbieren."]
+    },
+    {
+      "id": "e_senffisch", "added": "2026-12-24", "name": "Fisch in Senfsauce mit Rahmwirsing & Kartoffeln", "emoji": "🐟", "types": ["abend"],
+      "cuisine": "deutsch", "protein": "Fisch", "diet": "pescetarisch", "time": 45, "active": 25, "effort": "aufwendig", "servings": 2,
+      "prep": "Fisch morgens zum Auftauen in den Kühlschrank legen.",
+      "lunchbox": {"ok": true, "note": "Gut aufwärmbar, Sauce mit einem Schuss Wasser erwärmen."},
+      "ing": [["tk_fisch", 400], ["kartoffel", 600], ["wirsing", 400], ["zwiebel", 1], ["milch", 250], ["frischkaese", 60], ["senf", 4], ["mehl", 15], ["gemuesebruehe", 1], ["dill", 0.5], ["olivenoel", 2]],
+      "steps": ["Kartoffeln schälen, halbieren und in Salzwasser 20 Min. kochen.", "Wirsing in Streifen schneiden, in 1 EL Öl 3 Min. andünsten, mit 100 ml Wasser und der Brühe zugedeckt 8 Min. garen.", "Zwiebel würfeln und im restlichen Öl glasig dünsten. Mehl darüberstäuben, Milch einrühren und 3 Min. köcheln lassen.", "Senf und Frischkäse einrühren, Fisch in Stücken hineinlegen und zugedeckt bei kleiner Hitze 8 Min. gar ziehen lassen.", "Mit Dill bestreuen und mit Kartoffeln und Wirsing servieren."]
+    },
+    {
+      "id": "e_okonomiyaki", "added": "2026-12-24", "name": "Okonomiyaki mit Wirsing & Garnelen", "emoji": "🥞", "types": ["abend"],
+      "cuisine": "asiatisch", "protein": "Seafood", "diet": "pescetarisch", "time": 30, "active": 20, "effort": "schnell", "servings": 2,
+      "prep": "Garnelen morgens zum Auftauen in den Kühlschrank legen.",
+      "lunchbox": {"ok": true, "note": "2 Min. in der Mikrowelle erwärmen, Sauce separat mitnehmen."},
+      "ing": [["wirsing", 250], ["garnelen", 150], ["eier", 4], ["mehl", 120], ["fruehlingszwiebel", 3], ["ingwer", 10], ["sojasauce", 3], ["tomatenmark", 1], ["honig", 1], ["joghurt", 50], ["sesam", 5], ["olivenoel", 1]],
+      "steps": ["Wirsing in sehr feine Streifen schneiden, Frühlingszwiebeln in Ringe schneiden, Garnelen grob hacken.", "Eier, Mehl, 100 ml Wasser, geriebenen Ingwer und 1 EL Sojasauce zu einem dicken Teig verrühren. Wirsing, Garnelen und zwei Drittel der Frühlingszwiebeln unterheben.", "Im Öl zwei dicke Pfannkuchen bei mittlerer Hitze je Seite 5–6 Min. braten.", "Tomatenmark, restliche Sojasauce und Honig verrühren und daraufstreichen. Mit Joghurt beträufeln, mit Sesam und übrigen Frühlingszwiebeln bestreuen."]
+    },
+    {
+      "id": "e_mujaddara", "added": "2026-12-24", "name": "Mujaddara – Linsen-Bulgur mit Röstzwiebeln & Gurken-Joghurt", "emoji": "🧅", "types": ["abend"],
+      "cuisine": "orientalisch", "protein": "Hülsenfrüchte", "diet": "vegetarisch", "time": 35, "active": 15, "effort": "schnell", "servings": 2,
+      "lunchbox": {"ok": true, "note": "Schmeckt warm und kalt, Joghurt separat."},
+      "ing": [["beluga", 150], ["bulgur", 120], ["zwiebel", 3], ["kreuzkuemmel", 1], ["zimt", 0.25], ["olivenoel", 3], ["joghurt", 150], ["gurke", 0.5], ["petersilie", 0.5], ["zitrone", 0.5]],
+      "steps": ["Linsen in reichlich Wasser 15 Min. vorgaren und abgießen.", "Zwiebeln in Ringe schneiden und in 2 EL Öl bei mittlerer Hitze 15 Min. tief goldbraun braten, salzen.", "Linsen mit Bulgur, Kreuzkümmel, Zimt, restlichem Öl, Salz und 250 ml Wasser aufkochen und zugedeckt 10 Min. quellen lassen.", "Gurke würfeln, mit Joghurt, Zitronensaft und Salz verrühren.", "Linsen-Bulgur mit gehackter Petersilie mischen, Röstzwiebeln darauf verteilen und mit dem Gurken-Joghurt servieren."]
+    },
+    {
+      "id": "e_biryani", "added": "2026-12-24", "name": "Gemüse-Biryani mit Blumenkohl & Raita", "emoji": "🍛", "types": ["abend"],
+      "cuisine": "indisch", "protein": "Milchprodukte", "diet": "vegetarisch", "time": 55, "active": 25, "effort": "aufwendig", "servings": 2,
+      "lunchbox": {"ok": true, "note": "Gut aufwärmbar, Raita separat und kalt essen."},
+      "ing": [["reis", 150], ["blumenkohl", 300], ["tk_erbsen", 100], ["karotte", 1], ["zwiebel", 2], ["ingwer", 15], ["knoblauch", 2], ["garam_masala", 2], ["gemuesebruehe", 1], ["olivenoel", 2], ["joghurt", 200], ["gurke", 0.5], ["nuesse", 20], ["koriander", 0.5]],
+      "steps": ["Ofen auf 180 °C Umluft vorheizen. Reis waschen. Zwiebeln in feine Streifen schneiden und in 1 EL Öl 10 Min. goldbraun braten, die Hälfte beiseitestellen.", "Blumenkohl in kleine Röschen, Karotte in Würfel schneiden. Mit geriebenem Ingwer, Knoblauch, Garam Masala und restlichem Öl 4 Min. mitbraten.", "Reis, Erbsen, Brühe und 300 ml Wasser zugeben, aufkochen und in einer abgedeckten Auflaufform 25 Min. im Ofen garen.", "Für die Raita Gurke raspeln und mit Joghurt, Salz und etwas gehacktem Koriander verrühren.", "Biryani auflockern, mit den beiseitegestellten Zwiebeln, gehackten Nüssen und Koriander bestreuen und mit Raita servieren."]
+    },
+    {
+      "id": "e_feldsalat", "added": "2026-12-24", "name": "Feldsalat mit Roter Bete, Birne & Feta", "emoji": "🥗", "types": ["mittag"],
+      "cuisine": "deutsch", "protein": "Milchprodukte", "diet": "vegetarisch", "time": 8, "cook": false, "servings": 1,
+      "ing": [["feldsalat", 50], ["rote_bete", 80], ["birne", 0.5], ["feta", 40], ["nuesse", 15], ["vollkornbrot", 1], ["balsamico", 1], ["olivenoel", 1], ["senf", 0.5], ["honig", 0.5]],
+      "steps": ["Feldsalat waschen und trocken schleudern.", "Rote Bete und Birne in Würfel schneiden.", "Balsamico, Öl, Senf, Honig, Salz und Pfeffer verrühren und mit Salat, Bete und Birne mischen.", "Feta darüberbröseln, Nüsse grob hacken und darüberstreuen, mit Brot servieren."]
+    },
+    {
+      "id": "e_espinacas", "added": "2026-12-24", "name": "Kichererbsen mit Spinat nach spanischer Art", "emoji": "🥬", "types": ["lunchbox", "mittag"],
+      "cuisine": "spanisch", "protein": "Hülsenfrüchte", "diet": "vegetarisch", "time": 12, "servings": 1,
+      "lunchbox": {"ok": true, "note": "Am Vorabend kochen, 2 Min. aufwärmen, Brot separat."},
+      "ing": [["kichererbsen", 120], ["spinat", 100], ["tomaten_dose", 100], ["knoblauch", 1], ["paprikapulver", 1], ["kreuzkuemmel", 0.5], ["olivenoel", 1], ["zitrone", 0.25], ["vollkornbrot", 1]],
+      "steps": ["Knoblauch in Scheiben schneiden und im Öl 1 Min. anbraten, Paprikapulver und Kreuzkümmel kurz mitrösten.", "Abgespülte Kichererbsen und Tomaten zugeben, 5 Min. schmoren lassen und leicht zerdrücken.", "Spinat unterheben und zusammenfallen lassen, mit Zitronensaft und Salz abschmecken.", "Mit Brot servieren."]
+    },
+    {
+      "id": "e_ricottabirne", "added": "2026-12-24", "name": "Ricotta-Brot mit Birne & Walnüssen", "emoji": "🍐", "types": ["fruehstueck"],
+      "cuisine": "international", "protein": "Milchprodukte", "diet": "vegetarisch", "time": 4, "cook": false, "servings": 1,
+      "ing": [["vollkornbrot", 2], ["ricotta", 80], ["birne", 0.5], ["nuesse", 10], ["honig", 1], ["zimt", 0.25]],
+      "steps": ["Brotscheiben dick mit Ricotta bestreichen.", "Birne in dünne Spalten schneiden und darauflegen.", "Nüsse grob hacken und darüberstreuen, mit Honig beträufeln und mit Zimt bestäuben."]
+    },
+    {
+      "id": "e_rotebetehummus", "added": "2026-12-24", "name": "Rote-Bete-Hummus auf Knäckebrot", "emoji": "💗", "types": ["snack"], "snack": ["herzhaft", "schnell"],
+      "cuisine": "orientalisch", "protein": "Hülsenfrüchte", "diet": "vegetarisch", "time": 5, "cook": false, "servings": 1,
+      "ing": [["hummus", 50], ["rote_bete", 40], ["knaeckebrot", 2], ["sesam", 3]],
+      "steps": ["Rote Bete fein reiben oder mit der Gabel zerdrücken und mit dem Hummus verrühren.", "Auf das Knäckebrot streichen und mit Sesam bestreuen."]
     }
   ]
 }

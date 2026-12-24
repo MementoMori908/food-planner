@@ -6,7 +6,7 @@ import * as IMP from './importer.js';
 import * as W from './wrapped.js';
 import { CATEGORIES, CUISINES, SNACK_CATS } from './data.js';
 
-export const APP_VERSION = '2.3.0';
+export const APP_VERSION = '2.3.1';
 
 // ---------------------------------------------------------------- Hilfsfunktionen
 const $ = (sel, el = document) => el.querySelector(sel);
