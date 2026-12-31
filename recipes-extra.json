@@ -1,6 +1,6 @@
 {
-  "version": 2,
-  "updated": "2026-12-24",
+  "version": 3,
+  "updated": "2026-12-31",
   "note": "Zusätzliche Rezepte. Wird vom wöchentlichen Rezept-Push erweitert. Mengen beziehen sich auf 'servings'.",
   "ingredients": [
     { "id": "lauch", "name": "Lauch", "unit": "Stk", "cat": "obst", "pack": null, "keep": 10 },
@@ -15,7 +15,12 @@
     {"id": "rote_bete", "name": "Rote Bete (vorgegart)", "unit": "g", "cat": "obst", "pack": {"size": 500, "label": "Vakuumpack 500 g"}, "keep": 14},
     {"id": "birne", "name": "Birne", "unit": "Stk", "cat": "obst", "pack": null, "keep": 7},
     {"id": "feldsalat", "name": "Feldsalat", "unit": "g", "cat": "obst", "pack": {"size": 100, "label": "Schale 100 g"}, "keep": 4},
-    {"id": "mehl", "name": "Weizenmehl", "unit": "g", "cat": "vorrat", "pack": {"size": 1000, "label": "Packung 1 kg"}, "keep": 365, "shelf": true}
+    {"id": "mehl", "name": "Weizenmehl", "unit": "g", "cat": "vorrat", "pack": {"size": 1000, "label": "Packung 1 kg"}, "keep": 365, "shelf": true},
+    {"id":"rosenkohl","name":"Rosenkohl","unit":"g","cat":"obst","pack":{"size":500,"label":"Netz 500 g"},"keep":7},
+    {"id":"pastinake","name":"Pastinake","unit":"g","cat":"obst","pack":{"size":500,"label":"Beutel 500 g"},"keep":14},
+    {"id":"filoteig","name":"Filo- oder Yufkateig","unit":"g","cat":"kuehl","pack":{"size":250,"label":"Packung 250 g"},"keep":14},
+    {"id":"chicoree","name":"Chicorée","unit":"Stk","cat":"obst","pack":null,"keep":7},
+    {"id":"orange","name":"Orange","unit":"Stk","cat":"obst","pack":null,"keep":14}
   ],
   "recipes": [
     {
@@ -250,6 +255,61 @@
       "cuisine": "orientalisch", "protein": "Hülsenfrüchte", "diet": "vegetarisch", "time": 5, "cook": false, "servings": 1,
       "ing": [["hummus", 50], ["rote_bete", 40], ["knaeckebrot", 2], ["sesam", 3]],
       "steps": ["Rote Bete fein reiben oder mit der Gabel zerdrücken und mit dem Hummus verrühren.", "Auf das Knäckebrot streichen und mit Sesam bestreuen."]
+    },
+    {
+      "id": "e_spanakopita", "added": "2026-12-31", "name": "Spanakopita-Auflauf mit Spinat, Feta & Dill", "emoji": "🥧", "types": ["abend"],
+      "cuisine": "griechisch", "protein": "Milchprodukte", "diet": "vegetarisch", "time": 55, "active": 25, "effort": "aufwendig", "servings": 2,
+      "lunchbox": {"ok": true, "note": "Schmeckt warm und kalt, 2 Min. aufwärmen."},
+      "ing": [["spinat", 300], ["feta", 200], ["filoteig", 200], ["eier", 2], ["fruehlingszwiebel", 3], ["dill", 0.5], ["zitrone", 0.5], ["olivenoel", 3], ["joghurt", 150], ["gurke", 0.5]],
+      "steps": ["Ofen auf 180 °C Umluft vorheizen. Frühlingszwiebeln in Ringe schneiden und mit dem Spinat in 1 EL Öl zusammenfallen lassen, gut ausdrücken.", "Spinat mit zerbröseltem Feta, Eiern, gehacktem Dill und Zitronenabrieb mischen, pfeffern.", "Eine kleine Auflaufform mit der Hälfte der Teigblätter auslegen, dabei jede Lage dünn mit Öl bestreichen.", "Füllung daraufgeben, mit den übrigen Blättern locker abdecken, mit Öl bestreichen und 30–35 Min. goldbraun backen.", "Joghurt mit geriebener Gurke und Salz verrühren und dazu servieren."]
+    },
+    {
+      "id": "e_sesamlachsrosenkohl", "added": "2026-12-31", "name": "Sesam-Lachs mit Ofen-Rosenkohl & Pastinaken", "emoji": "🍣", "types": ["abend"],
+      "cuisine": "asiatisch", "protein": "Fisch", "diet": "pescetarisch", "time": 35, "active": 12, "effort": "schnell", "servings": 2,
+      "lunchbox": {"ok": true, "note": "Gut aufwärmbar, Lachs nur kurz erwärmen."},
+      "ing": [["lachs", 250], ["rosenkohl", 250], ["pastinake", 150], ["reis", 130], ["sojasauce", 3], ["honig", 2], ["ingwer", 10], ["sesam", 10], ["olivenoel", 1.5], ["limette", 0.5]],
+      "steps": ["Ofen auf 200 °C Umluft vorheizen. Rosenkohl halbieren, Pastinaken in Stifte schneiden, mit Öl und Salz aufs Blech geben und 10 Min. rösten.", "Reis nach Packungsangabe kochen.", "Sojasauce, Honig und geriebenen Ingwer verrühren. Lachs in Würfel schneiden, mit der Hälfte der Glasur mischen und aufs Blech zum Gemüse legen.", "Weitere 12 Min. backen, dann restliche Glasur und Sesam darübergeben.", "Mit Reis und Limettenspalten servieren."]
+    },
+    {
+      "id": "e_gnocchirosenkohl", "added": "2026-12-31", "name": "Pfannen-Gnocchi mit Rosenkohl, Zitrone & Parmesan", "emoji": "🥔", "types": ["abend"],
+      "cuisine": "italienisch", "protein": "Milchprodukte", "diet": "vegetarisch", "time": 25, "active": 20, "effort": "schnell", "servings": 2,
+      "lunchbox": {"ok": true, "note": "In der Mikrowelle 2 Min. erwärmen, Parmesan frisch darüber."},
+      "ing": [["gnocchi", 500], ["rosenkohl", 250], ["knoblauch", 2], ["zitrone", 0.5], ["parmesan", 40], ["nuesse", 20], ["olivenoel", 2], ["chili", 0.25]],
+      "steps": ["Rosenkohl putzen und in feine Scheiben schneiden, Knoblauch hacken, Nüsse grob hacken.", "Gnocchi in 1 EL Öl bei mittlerer Hitze 6–8 Min. goldbraun braten und herausnehmen.", "Im restlichen Öl Rosenkohl 5 Min. anbraten, Knoblauch, Nüsse und Chili 1 Min. mitbraten.", "Gnocchi zurück in die Pfanne geben, mit Zitronenabrieb, etwas Zitronensaft und Salz abschmecken.", "Mit geriebenem Parmesan bestreuen."]
+    },
+    {
+      "id": "e_fischkuechlein", "added": "2026-12-31", "name": "Fischküchlein mit Pastinakenstampf & Rote-Bete-Salat", "emoji": "🐟", "types": ["abend"],
+      "cuisine": "skandinavisch", "protein": "Fisch", "diet": "pescetarisch", "time": 45, "active": 30, "effort": "aufwendig", "servings": 2,
+      "prep": "Fisch morgens zum Auftauen in den Kühlschrank legen.",
+      "lunchbox": {"ok": true, "note": "Küchlein und Stampf aufwärmen, Rote-Bete-Salat kalt dazu."},
+      "ing": [["tk_fisch", 400], ["pastinake", 350], ["kartoffel", 300], ["eier", 1], ["haferflocken", 30], ["dill", 0.5], ["zitrone", 0.5], ["senf", 2], ["milch", 80], ["rote_bete", 200], ["rote_zwiebel", 0.5], ["olivenoel", 2]],
+      "steps": ["Pastinaken und Kartoffeln schälen, in Stücke schneiden und in Salzwasser 15–18 Min. weich kochen.", "Aufgetauten Fisch trocken tupfen, fein hacken und mit Ei, Haferflocken, der Hälfte des Dills, Zitronenabrieb, 1 TL Senf und Salz mischen. 6 flache Küchlein formen.", "Küchlein im Öl bei mittlerer Hitze je Seite 4 Min. braten.", "Rote Bete würfeln, mit fein gehackter Zwiebel, restlichem Senf, etwas Zitronensaft und Salz mischen.", "Gemüse abgießen, mit warmer Milch zu Stampf zerdrücken, mit restlichem Dill bestreuen und alles zusammen servieren."]
+    },
+    {
+      "id": "e_quinoarotkohl", "added": "2026-12-31", "name": "Mexikanischer Quinoa-Salat mit schwarzen Bohnen & Rotkohl", "emoji": "🌯", "types": ["lunchbox", "mittag"],
+      "cuisine": "mexikanisch", "protein": "Hülsenfrüchte", "diet": "vegetarisch", "time": 15, "active": 8, "servings": 1,
+      "lunchbox": {"ok": true, "note": "Am Vorabend mischen, kalt essen oder kurz erwärmen."},
+      "ing": [["quinoa", 60], ["schwarze_bohnen", 100], ["rotkohl", 60], ["mais", 50], ["limette", 0.5], ["koriander", 0.25], ["olivenoel", 1], ["kreuzkuemmel", 0.5], ["avocado", 0.5]],
+      "steps": ["Quinoa abspülen und in der doppelten Menge Salzwasser 12 Min. garen.", "Rotkohl sehr fein hobeln und mit Limettensaft, Öl, Kreuzkümmel und Salz kräftig verkneten.", "Bohnen und Mais abspülen, mit Quinoa und Rotkohl mischen.", "Mit gehacktem Koriander und Avocadowürfeln anrichten (Avocado für die Lunchbox erst morgens schneiden)."]
+    },
+    {
+      "id": "e_chanachaat", "added": "2026-12-31", "name": "Kichererbsen-Chaat mit Apfel, Joghurt & Koriander", "emoji": "🍏", "types": ["mittag", "lunchbox"],
+      "cuisine": "indisch", "protein": "Hülsenfrüchte", "diet": "vegetarisch", "time": 10, "cook": false, "servings": 1,
+      "lunchbox": {"ok": true, "note": "Kalt essen, Joghurt separat mitnehmen."},
+      "ing": [["kichererbsen", 150], ["apfel", 0.5], ["gurke", 0.25], ["rote_zwiebel", 0.25], ["joghurt", 80], ["garam_masala", 0.5], ["kreuzkuemmel", 0.5], ["limette", 0.5], ["koriander", 0.25], ["pita", 1]],
+      "steps": ["Kichererbsen abspülen. Apfel, Gurke und Zwiebel fein würfeln.", "Alles mit Limettensaft, Garam Masala, Kreuzkümmel und Salz mischen.", "Joghurt mit einer Prise Salz glatt rühren und darübergeben.", "Mit gehacktem Koriander bestreuen und mit Pita essen."]
+    },
+    {
+      "id": "e_orangenskyr", "added": "2026-12-31", "name": "Orangen-Skyr mit Tahin & Haferflocken", "emoji": "🍊", "types": ["fruehstueck"],
+      "cuisine": "orientalisch", "protein": "Milchprodukte", "diet": "vegetarisch", "time": 4, "active": 4, "cook": false, "servings": 1,
+      "ing": [["skyr", 200], ["orange", 1], ["tahin", 1], ["honig", 1], ["haferflocken", 25], ["zimt", 0.25]],
+      "steps": ["Orange schälen und in Stücke schneiden.", "Skyr in eine Schale geben, Orangenstücke und Haferflocken darauf verteilen.", "Tahin mit Honig verrühren, darüberträufeln und mit Zimt bestäuben."]
+    },
+    {
+      "id": "e_chicoreeboote", "added": "2026-12-31", "name": "Chicorée-Schiffchen mit Frischkäse & Walnüssen", "emoji": "🥬", "types": ["snack"], "snack": ["herzhaft", "schnell"],
+      "cuisine": "deutsch", "protein": "Milchprodukte", "diet": "vegetarisch", "time": 5, "cook": false, "servings": 1,
+      "ing": [["chicoree", 1], ["frischkaese", 40], ["nuesse", 10], ["honig", 0.5]],
+      "steps": ["Chicorée-Blätter einzeln ablösen, waschen und trocken tupfen.", "Je einen Klecks Frischkäse in die Blätter geben.", "Mit gehackten Nüssen bestreuen und mit etwas Honig beträufeln."]
     }
   ]
 }
